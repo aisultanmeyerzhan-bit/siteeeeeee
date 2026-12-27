@@ -3,23 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LUMI DENTAL — Демо-клиника (KZ / RU / EN)</title>
+  <title>SILK &amp; NAIL STUDIO — Демо-студия маникюра и педикюра</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f4f7f9;
-      --text: #111827;
+      --bg: #f8f9fc;
+      --card: #ffffff;
+      --surface: #f1f4f9;
+      --navy: #141c47;
+      --navy-hover: #1f2b6b;
+      --text: #0f172a;
       --muted: #64748b;
-      --accent: #0f766e;
-      --accent-soft: #ccfbf1;
       --border: #e2e8f0;
+      --accent: #0f766e;
       --wa: #16a34a;
       --tg: #0284c7;
       --ig: #e11d48;
+      --star: #f59e0b;
     }
 
     * { box-sizing: border-box; }
-
     html { scroll-behavior: smooth; }
 
     body {
@@ -27,272 +29,478 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.6;
+      line-height: 1.55;
     }
 
     .container {
-      max-width: 1120px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0 24px;
+      padding: 0 20px;
     }
 
+    /* Шапка как на референсе */
     header {
       position: sticky;
       top: 0;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
-      z-index: 20;
+      z-index: 30;
     }
 
     .nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      min-height: 76px;
-      gap: 16px;
+      min-height: 74px;
+      gap: 12px;
       flex-wrap: wrap;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 18px;
-      letter-spacing: 0.4px;
+      color: var(--navy);
     }
 
-    .nav-right {
+    .brand-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      line-height: 1.1;
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .nav-actions {
       display: flex;
       align-items: center;
-      gap: 18px;
+      gap: 8px;
       flex-wrap: wrap;
     }
 
-    .nav-links {
-      display: flex;
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--navy);
+      display: inline-flex;
       align-items: center;
-      gap: 18px;
-    }
-
-    .nav-links a {
+      justify-content: center;
       text-decoration: none;
-      color: var(--muted);
-      font-size: 14px;
-      font-weight: 500;
+      font-size: 15px;
+      font-weight: 700;
     }
-
-    .nav-links a:hover { color: var(--text); }
 
     .lang-switch {
       display: inline-flex;
+      background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 999px;
-      padding: 3px;
-      background: var(--surface);
+      padding: 2px;
     }
 
     .lang-btn {
       border: none;
       background: transparent;
       color: var(--muted);
-      font-size: 12px;
-      font-weight: 700;
-      padding: 6px 11px;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 9px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .lang-btn.active {
-      background: var(--text);
+      background: var(--navy);
       color: #fff;
     }
 
-    .btn {
+    .pill-btn {
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.15;
+      text-align: center;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 44px 0 36px;
+      text-align: center;
+    }
+
+    .promo-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 13px 22px;
-      border-radius: 12px;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.15s, opacity 0.2s;
-    }
-
-    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
-    .btn-primary { background: var(--accent); color: #fff; }
-    .btn-dark { background: var(--text); color: #fff; padding: 10px 18px; border-radius: 999px; font-size: 14px; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
-
-    .hero {
-      padding: 56px 0 40px;
-      display: grid;
-      grid-template-columns: 1.1fr 0.9fr;
-      gap: 40px;
-      align-items: center;
-    }
-
-    .tag {
-      display: inline-block;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--accent-soft);
-      padding: 6px 14px;
+      gap: 8px;
+      background: var(--navy);
+      color: #fff;
+      padding: 8px 16px;
       border-radius: 999px;
-      margin-bottom: 18px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 20px;
     }
 
     h1 {
-      margin: 0 0 16px;
-      font-size: clamp(30px, 4.4vw, 46px);
-      line-height: 1.12;
-      letter-spacing: -0.02em;
+      margin: 0 auto 14px;
+      max-width: 700px;
+      font-size: clamp(30px, 5.2vw, 46px);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      color: var(--text);
     }
 
     .hero p {
-      margin: 0 0 24px;
+      margin: 0 auto 24px;
+      max-width: 560px;
       color: var(--muted);
-      font-size: 17px;
-      max-width: 520px;
+      font-size: 16px;
     }
 
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-btns {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      max-width: 420px;
+      margin: 0 auto 28px;
+    }
 
+    .btn-main, .btn-sec {
+      width: 100%;
+      padding: 15px 22px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .btn-main { background: var(--navy); color: #fff; }
+    .btn-main:hover { background: var(--navy-hover); }
+    .btn-sec { background: #fff; color: var(--navy); border: 1px solid var(--border); }
+
+    /* Заглушки изображений */
     .img-slot {
       background: repeating-linear-gradient(
         -45deg,
-        #eef3f6,
-        #eef3f6 12px,
-        #e3ebf0 12px,
-        #e3ebf0 24px
+        #eef2f7,
+        #eef2f7 12px,
+        #e2e8f0 12px,
+        #e2e8f0 24px
       );
       border: 1.5px dashed #94a3b8;
-      border-radius: 20px;
+      border-radius: 18px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 20px;
+      padding: 18px;
       color: #334155;
-      gap: 6px;
+      gap: 4px;
     }
 
-    .img-slot strong { font-size: 15px; }
+    .img-slot strong { font-size: 14px; }
     .img-slot span { font-size: 12px; color: var(--muted); }
-    .hero-slot { min-height: 360px; }
-    .gallery-slot { min-height: 200px; }
-    .doctor-slot { min-height: 170px; border-radius: 14px; margin-bottom: 14px; }
+    .hero-slot { min-height: 240px; max-width: 780px; margin: 0 auto; }
+    .master-slot { min-height: 240px; border-radius: 16px 16px 0 0; }
 
-    section { padding: 52px 0; }
-    .section-head { margin-bottom: 24px; }
-    .section-head h2 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.01em; }
-    .section-head p { margin: 0; color: var(--muted); }
+    section { padding: 48px 0; }
 
-    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
-    .filter-btn {
-      border: 1px solid var(--border);
-      background: #fff;
+    .sec-head {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .sec-head h2 {
+      margin: 0 0 6px;
+      font-size: clamp(24px, 3.8vw, 34px);
+      letter-spacing: -0.02em;
+    }
+
+    .sec-head p {
+      margin: 0 auto;
+      max-width: 540px;
       color: var(--muted);
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
-
-    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
-
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .card h3 { margin: 0 0 8px; font-size: 18px; }
-    .card p { margin: 0 0 12px; color: var(--muted); font-size: 14px; flex: 1; }
-    .meta { font-size: 12px; color: var(--accent); font-weight: 700; margin-bottom: 6px; }
-    .price { font-size: 18px; font-weight: 700; color: var(--text); }
-
-    .trust-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .analytics-bar {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 22px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-    }
-
-    .stat-num { font-size: 26px; font-weight: 800; color: var(--accent); }
-    .stat-label { font-size: 13px; color: var(--muted); }
-
-    .booking-wrap {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px;
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 13px; font-weight: 500; color: var(--muted); margin-bottom: 6px; }
-    input, select {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: #fff;
-      color: var(--text);
       font-size: 15px;
     }
 
-    .socials { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
-    .social-btn { padding: 11px 18px; border-radius: 10px; text-decoration: none; font-size: 14px; font-weight: 600; color: #fff; }
+    /* Вкладки прайса */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 11px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
+    }
+
+    .price-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+    }
+
+    .price-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-row:last-child { border-bottom: none; }
+    .price-name { font-size: 15px; font-weight: 500; }
+    .price-val { font-size: 15px; font-weight: 800; color: var(--navy); white-space: nowrap; }
+
+    .price-note {
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    /* Мастера */
+    .masters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .master-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+    }
+
+    .master-body { padding: 18px; }
+    .master-role { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
+    .master-name { margin: 4px 0 6px; font-size: 18px; font-weight: 800; }
+    .master-desc { margin: 0; color: var(--muted); font-size: 14px; }
+
+    /* Доверие и отзывы */
+    .rating-top {
+      text-align: center;
+      margin-bottom: 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--star);
+    }
+
+    .rating-top span { color: var(--text); margin-left: 6px; }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .review-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: var(--muted);
+    }
+
+    .stars { color: var(--star); font-weight: 700; }
+    .review-card p { margin: 0; font-size: 14px; color: var(--text); }
+
+    .trust-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+
+    .info-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .info-card h3 { margin: 0 0 6px; font-size: 16px; }
+    .info-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 10px; }
+    details.faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    details.faq-item summary {
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+    }
+    details.faq-item p {
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Контакты, 2ГИС и запись */
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .contact-item {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: flex-start;
+    }
+
+    .contact-ico {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .map-card {
+      margin-top: 16px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 18px;
+      text-align: center;
+      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+    }
+
+    .map-pin {
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      background: var(--navy);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .full { grid-column: 1 / -1; }
+    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
+    input, select {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+    }
+
+    .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .soc-btn {
+      padding: 10px 14px;
+      border-radius: 10px;
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 700;
+    }
     .wa { background: var(--wa); }
     .tg { background: var(--tg); }
     .ig { background: var(--ig); }
 
+    /* Аналитика */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+    }
+
+    .stat-num { font-size: 28px; font-weight: 800; color: var(--navy); }
+    .stat-lbl { font-size: 13px; color: var(--muted); }
+
     footer {
       border-top: 1px solid var(--border);
-      padding: 28px 0;
+      padding: 24px 0;
       color: var(--muted);
       font-size: 13px;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 12px;
+      gap: 10px;
     }
 
-    @media (max-width: 860px) {
-      .hero, .booking-wrap, .grid-3, .grid-2 { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-      .form-grid { grid-template-columns: 1fr; }
-      .booking-wrap { padding: 22px; }
+    @media (max-width: 800px) {
+      .booking-grid, .stats-grid, .form-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -302,195 +510,220 @@
     <div class="container nav">
       <a href="#" class="brand">
         <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="#0f766e"/>
-          <path d="M13 11.5C13 9.567 14.567 8 16.5 8C17.2 8 17.7 8.3 18 8.7C18.3 8.3 18.8 8 19.5 8C21.433 8 23 9.567 23 11.5C23 14.2 21.8 16.4 21.1 20.5C20.7 22.8 19.8 27 18.7 27C17.8 27 17.8 22.5 18 20.5C18.2 22.5 18.2 27 17.3 27C16.2 27 15.3 22.8 14.9 20.5C14.2 16.4 13 14.2 13 11.5Z" fill="white"/>
+          <rect width="36" height="36" rx="10" fill="#141c47"/>
+          <path d="M18 8.5C21.5 13 23.5 16.5 23.5 20.2C23.5 23.8 21.1 26.5 18 26.5C14.9 26.5 12.5 23.8 12.5 20.2C12.5 16.5 14.5 13 18 8.5Z" fill="#f8fafc"/>
+          <circle cx="18" cy="20.5" r="2.6" fill="#0f766e"/>
         </svg>
-        LUMI DENTAL
+        <div>
+          <div class="brand-title">SILK &amp; NAIL STUDIO</div>
+          <div class="brand-sub" data-i18n="brandSub">Маникюр и педикюр</div>
+        </div>
       </a>
 
-      <div class="nav-right">
-        <nav class="nav-links">
-          <a href="#doctors" data-i18n="navDoctors">Врачи</a>
-          <a href="#services" data-i18n="navServices">Услуги</a>
-          <a href="#trust" data-i18n="navTrust">Доверие</a>
-          <a href="#booking" data-i18n="navBooking">Запись</a>
-        </nav>
+      <div class="nav-actions">
         <div class="lang-switch" role="group" aria-label="Language">
           <button type="button" class="lang-btn" data-lang="kk">KZ</button>
           <button type="button" class="lang-btn active" data-lang="ru">RU</button>
           <button type="button" class="lang-btn" data-lang="en">EN</button>
         </div>
-        <a href="#booking" class="btn btn-dark" data-i18n="ctaShort">Записаться</a>
+        <a href="tel:+77005553535" class="icon-btn" data-track="phone" title="Call">📞</a>
+        <a href="https://instagram.com/silkandnail.demo" target="_blank" rel="noopener" class="icon-btn" data-track="instagram" title="Instagram">◎</a>
+        <a href="#booking" class="pill-btn" data-i18n="navBook">Запись на<br>приём</a>
       </div>
     </div>
   </header>
 
   <main class="container">
     <section class="hero">
-      <div>
-        <div class="tag" data-i18n="heroTag">Демо-шаблон • Вымышленная клиника (Астана)</div>
-        <h1 data-i18n="heroTitle">Бережная стоматология с онлайн-записью за 30 секунд</h1>
-        <p data-i18n="heroDesc">Шаблон для презентации клиентам: профили врачей, каталог процедур, лицензии, отзывы, выбор слота и счётчик кликов.</p>
-        <div class="hero-actions">
-          <a href="#booking" class="btn btn-primary" data-i18n="heroBtn">Записаться на приём</a>
-          <a href="tel:+77005553535" class="btn btn-outline" data-track="phone">+7 (700) 555-35-35</a>
-        </div>
+      <div class="promo-pill" data-i18n="promo">✦ АКЦИЯ: −15% на первый визит (маникюр + покрытие)</div>
+      <h1 data-i18n="heroTitle">Аккуратный маникюр и педикюр в Астане</h1>
+      <p data-i18n="heroDesc">Демо-шаблон студии для презентации клиентам: стерильность по чек-листу, прайс по вкладкам, мастера и запись в WhatsApp.</p>
+      <div class="hero-btns">
+        <a href="#prices" class="btn-main" data-i18n="btnPrices">Узнать стоимость</a>
+        <a href="https://wa.me/77005553535" target="_blank" rel="noopener" class="btn-sec" data-track="whatsapp" data-i18n="btnWa">💬 Консультация в WhatsApp</a>
       </div>
       <div class="img-slot hero-slot">
-        <strong data-i18n="imgHero">Здесь будет ваша картинка</strong>
-        <span data-i18n="imgHeroHint">Главное фото клиники или ресепшена (демо)</span>
+        <strong data-i18n="imgSlot">Здесь будет ваша картинка</strong>
+        <span data-i18n="imgHeroHint">Интерьер студии или фото готового покрытия (демо)</span>
       </div>
     </section>
 
-    <section id="doctors">
-      <div class="section-head">
-        <h2 data-i18n="doctorsTitle">1. Презентация врачей</h2>
-        <p data-i18n="doctorsDesc">Вымышленные специалисты для примера: фото-заглушки, образование, стаж и специализация.</p>
+    <section id="prices">
+      <div class="sec-head">
+        <h2 data-i18n="priceTitle">Прайс-лист на услуги</h2>
+        <p data-i18n="priceDesc">Актуальные цены на услуги студии в тенге (демо-данные)</p>
       </div>
-      <div class="grid-3">
-        <article class="card">
-          <div class="img-slot doctor-slot">
-            <strong data-i18n="imgDoctor">Здесь будет ваша картинка</strong>
-            <span>3:4 / portrait</span>
-          </div>
-          <div class="meta" data-i18n="doc1Spec">Терапия • Стаж 9 лет</div>
-          <h3 data-i18n="doc1Name">Д-р Алина Серікқызы</h3>
-          <p data-i18n="doc1Bio">Вымышленный профиль. КазНМУ (демо), эстетические реставрации и микроскопная эндодонтия.</p>
-        </article>
-        <article class="card">
-          <div class="img-slot doctor-slot">
-            <strong data-i18n="imgDoctor">Здесь будет ваша картинка</strong>
-            <span>3:4 / portrait</span>
-          </div>
-          <div class="meta" data-i18n="doc2Spec">Имплантология • Стаж 12 лет</div>
-          <h3 data-i18n="doc2Name">Д-р Тимур Нұрланов</h3>
-          <p data-i18n="doc2Bio">Вымышленный профиль. Цифровая навигация, одномоментная имплантация и костная пластика.</p>
-        </article>
-        <article class="card">
-          <div class="img-slot doctor-slot">
-            <strong data-i18n="imgDoctor">Здесь будет ваша картинка</strong>
-            <span>3:4 / portrait</span>
-          </div>
-          <div class="meta" data-i18n="doc3Spec">Ортодонтия • Стаж 7 лет</div>
-          <h3 data-i18n="doc3Name">Д-р Дарья Волкова</h3>
-          <p data-i18n="doc3Bio">Вымышленный профиль. Элайнеры, брекет-системы и коррекция прикуса у подростков и взрослых.</p>
-        </article>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" data-tab="manicure" data-i18n="tabMani">💅 Маникюр</button>
+        <button type="button" class="tab-btn" data-tab="pedicure" data-i18n="tabPedi">🦶 Педикюр</button>
+        <button type="button" class="tab-btn" data-tab="care" data-i18n="tabCare">✨ Уход и наращивание</button>
+        <button type="button" class="tab-btn" data-tab="combo" data-i18n="tabCombo">🤍 Комплексы</button>
       </div>
+
+      <div class="price-box" id="priceList"></div>
+      <div class="price-note" data-i18n="priceNote">Точная стоимость зависит от длины и дизайна — уточняется перед началом.</div>
     </section>
 
-    <section id="services">
-      <div class="section-head">
-        <h2 data-i18n="servicesTitle">2. Подробный каталог услуг</h2>
-        <p data-i18n="servicesDesc">Фильтр по направлениям — в реальном заказе каждое направление можно вынести на отдельную страницу.</p>
+    <section id="masters">
+      <div class="sec-head">
+        <h2 data-i18n="mastersTitle">Наши мастера</h2>
+        <p data-i18n="mastersDesc">Вымышленные профили с заглушками под фото для быстрой замены под клиента</p>
       </div>
-      <div class="filters">
-        <button type="button" class="filter-btn active" data-filter="all" data-i18n="fAll">Все</button>
-        <button type="button" class="filter-btn" data-filter="implant" data-i18n="fImplant">Имплантация</button>
-        <button type="button" class="filter-btn" data-filter="hygiene" data-i18n="fHygiene">Чистка</button>
-        <button type="button" class="filter-btn" data-filter="caries" data-i18n="fCaries">Лечение кариеса</button>
-        <button type="button" class="filter-btn" data-filter="ortho" data-i18n="fOrtho">Ортодонтия</button>
-      </div>
-      <div class="grid-4" id="servicesGrid">
-        <article class="card" data-cat="implant">
-          <div class="meta" data-i18n="fImplant">Имплантация</div>
-          <h3 data-i18n="s1Title">Имплантация «под ключ»</h3>
-          <p data-i18n="s1Desc">3D-планирование, установка титанового корня и временная коронка.</p>
-          <div class="price">от 190 000 ₸</div>
+
+      <div class="masters-grid">
+        <article class="master-card">
+          <div class="img-slot master-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span>3:4</span></div>
+          <div class="master-body">
+            <div class="master-role" data-i18n="m1Role">ТОП-МАСТЕР МАНИКЮРА</div>
+            <h3 class="master-name" data-i18n="m1Name">Айдана Сәбитқызы</h3>
+            <p class="master-desc" data-i18n="m1Desc">Стаж 6 лет. Комбинированный маникюр, укрепление гелем и чистый френч.</p>
+          </div>
         </article>
-        <article class="card" data-cat="hygiene">
-          <div class="meta" data-i18n="fHygiene">Чистка</div>
-          <h3 data-i18n="s2Title">Профессиональная чистка</h3>
-          <p data-i18n="s2Desc">Ультразвук, AirFlow, полировка и реминерализация эмали.</p>
-          <div class="price">18 000 ₸</div>
+
+        <article class="master-card">
+          <div class="img-slot master-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span>3:4</span></div>
+          <div class="master-body">
+            <div class="master-role" data-i18n="m2Role">СПЕЦИАЛИСТ ПЕДИКЮРА</div>
+            <h3 class="master-name" data-i18n="m2Name">Марина Соколова</h3>
+            <p class="master-desc" data-i18n="m2Desc">Стаж 8 лет. Смарт-педикюр, бережная обработка стоп и восстановление.</p>
+          </div>
         </article>
-        <article class="card" data-cat="caries">
-          <div class="meta" data-i18n="fCaries">Лечение кариеса</div>
-          <h3 data-i18n="s3Title">Лечение кариеса</h3>
-          <p data-i18n="s3Desc">Щадящее препарирование и композитные пломбы под цвет зуба.</p>
-          <div class="price">от 24 000 ₸</div>
-        </article>
-        <article class="card" data-cat="ortho">
-          <div class="meta" data-i18n="fOrtho">Ортодонтия</div>
-          <h3 data-i18n="s4Title">Элайнеры и брекеты</h3>
-          <p data-i18n="s4Desc">Цифровой слепок, план выравнивания и плановые визиты.</p>
-          <div class="price">от 420 000 ₸</div>
+
+        <article class="master-card">
+          <div class="img-slot master-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span>3:4</span></div>
+          <div class="master-body">
+            <div class="master-role" data-i18n="m3Role">МАСТЕР НАРАЩИВАНИЯ</div>
+            <h3 class="master-name" data-i18n="m3Name">Камила Төлегенова</h3>
+            <p class="master-desc" data-i18n="m3Desc">Стаж 5 лет. Моделирование на верхних формах и минималистичный дизайн.</p>
+          </div>
         </article>
       </div>
     </section>
 
-    <section id="trust">
-      <div class="section-head">
-        <h2 data-i18n="trustTitle">3. Формирование доверия</h2>
-        <p data-i18n="trustDesc">Заглушки под фото, вымышленная лицензия (без юридических прав), оборудование и отзывы.</p>
-      </div>
-      <div class="grid-3">
-        <div class="img-slot gallery-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span data-i18n="imgCabinet">Кабинет №1</span></div>
-        <div class="img-slot gallery-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span data-i18n="imgEquip">КЛКТ / сканер</span></div>
-        <div class="img-slot gallery-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span data-i18n="imgSterile">Стерилизация</span></div>
+    <section id="reviews">
+      <div class="sec-head">
+        <h2 data-i18n="revTitle">Отзывы наших гостей</h2>
+        <div class="rating-top">★★★★★ <span>5.0</span></div>
+        <p data-i18n="revSub">Вымышленные отзывы для демонстрации структуры</p>
       </div>
 
-      <div class="trust-strip">
-        <article class="card">
-          <div class="meta" data-i18n="licMeta">Лицензия (демо)</div>
-          <h3 data-i18n="licTitle">№ KZ-DEMO-000000</h3>
-          <p data-i18n="licDesc">Вымышленный номер для макета. При запуске подставляется действующая лицензия клиники.</p>
+      <div class="reviews-grid">
+        <article class="review-card">
+          <div class="review-top"><span class="stars">★★★★★</span><span>27 июня 2026</span></div>
+          <p data-i18n="rev1">Делала маникюр у Айданы — форма идеальная, покрытие держится без сколов больше трёх недель.</p>
         </article>
-        <article class="card">
-          <div class="meta" data-i18n="eqMeta">Оборудование</div>
-          <h3 data-i18n="eqTitle">3D-томограф и оптика</h3>
-          <p data-i18n="eqDesc">Цифровые протоколы диагностики и автоклавирование инструментов по чек-листу.</p>
+        <article class="review-card">
+          <div class="review-top"><span class="stars">★★★★★</span><span>17 июня 2026</span></div>
+          <p data-i18n="rev2">Очень уютная студия, крафт-пакет вскрыли при мне. Записалась в WhatsApp за минуту.</p>
         </article>
-        <article class="card">
-          <div class="meta" data-i18n="revMeta">Отзывы (демо)</div>
-          <h3 data-i18n="revTitle">«Всё объяснили до начала»</h3>
-          <p data-i18n="revDesc">Мадина К. (вымышленный отзыв): пришли на чистку, сразу согласовали смету и время.</p>
+        <article class="review-card">
+          <div class="review-top"><span class="stars">★★★★★</span><span>16 июня 2026</span></div>
+          <p data-i18n="rev3">Смарт-педикюр у Марины — стопы мягкие, всё аккуратно и без спешки.</p>
         </article>
+      </div>
+
+      <div class="trust-cards">
+        <article class="info-card">
+          <h3 data-i18n="t1Title">Стерильность (демо)</h3>
+          <p data-i18n="t1Desc">3 этапа обработки, автоклав класса B, одноразовые расходники.</p>
+        </article>
+        <article class="info-card">
+          <h3 data-i18n="t2Title">Реестр / отметка (демо)</h3>
+          <p data-i18n="t2Desc">Вымышленная пометка № KZ-DEMO-000 (без юридических прав).</p>
+        </article>
+        <article class="info-card">
+          <h3 data-i18n="t3Title">Гарантия 7 дней</h3>
+          <p data-i18n="t3Desc">Бесплатная коррекция при сколе или отслойке в первую неделю.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2 data-i18n="faqTitle">Частые вопросы</h2>
+        <p data-i18n="faqSub">Отвечаем на то, что спрашивают перед визитом</p>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary data-i18n="q1">Сколько длится маникюр с покрытием?</summary>
+          <p data-i18n="a1">В среднем 1 час 30 минут — 2 часа в зависимости от снятия и укрепления.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q2">Безопасны ли инструменты?</summary>
+          <p data-i18n="a2">Инструменты проходят ПСО и стерилизацию в сухожаре/автоклаве; пакет открывается при вас.</p>
+        </details>
+        <details class="faq-item">
+          <summary data-i18n="q3">Как перенести или отменить запись?</summary>
+          <p data-i18n="a3">Напишите администратору в WhatsApp минимум за 3 часа до визита.</p>
+        </details>
       </div>
     </section>
 
     <section id="booking">
-      <div class="booking-wrap">
-        <div>
-          <h2 style="margin: 0 0 10px; font-size: 28px;" data-i18n="bookTitle">4. Удобная запись</h2>
-          <p style="margin: 0 0 18px; color: var(--muted);" data-i18n="bookDesc">
-            Выберите специалиста, услугу и свободное время — заявка уйдёт в WhatsApp с готовым текстом.
-          </p>
-          <p style="margin: 0 0 8px;"><strong data-i18n="addrLabel">Адрес:</strong> <span data-i18n="addrVal">г. Астана, пр. Мәңгілік Ел, 42 (вымышленный)</span></p>
-          <p style="margin: 0 0 8px;"><strong data-i18n="hoursLabel">График:</strong> <span data-i18n="hoursVal">Пн–Вс, 09:00 – 21:00</span></p>
-          <p style="margin: 0;"><strong data-i18n="phoneLabel">Телефон:</strong> <a href="tel:+77005553535" data-track="phone" style="color: var(--accent); text-decoration: none; font-weight: 700;">+7 (700) 555-35-35</a></p>
+      <div class="sec-head">
+        <h2 data-i18n="bookTitle">Запишитесь на приём</h2>
+        <p data-i18n="bookSub">Выберите услугу, мастера и время — заявка уйдёт в WhatsApp</p>
+      </div>
+
+      <div class="booking-grid">
+        <div class="info-card">
+          <div class="contact-item">
+            <div class="contact-ico">📍</div>
+            <div><strong data-i18n="addrLbl">Адрес</strong><br><span style="color:var(--muted)" data-i18n="addrVal">г. Астана, ул. Достык, 18 (вымышленный)</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">🕒</div>
+            <div><strong data-i18n="hoursLbl">График работы</strong><br><span style="color:var(--muted)" data-i18n="hoursVal">Ежедневно с 09:00 до 21:00</span></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">📞</div>
+            <div><strong>Телефон (WhatsApp)</strong><br><a href="tel:+77005553535" data-track="phone" style="color:var(--navy);font-weight:700;text-decoration:none;">+7 (700) 555-35-35</a></div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-ico">◎</div>
+            <div><strong>Instagram</strong><br><span style="color:var(--muted)">@silkandnail.demo</span></div>
+          </div>
 
           <div class="socials">
-            <a class="social-btn wa" data-track="whatsapp" href="https://wa.me/77005553535" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="social-btn tg" data-track="telegram" href="https://t.me/lumidental_demo" target="_blank" rel="noopener">Telegram</a>
-            <a class="social-btn ig" data-track="instagram" href="https://instagram.com/lumidental.demo" target="_blank" rel="noopener">Instagram</a>
+            <a class="soc-btn wa" data-track="whatsapp" href="https://wa.me/77005553535" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="soc-btn tg" data-track="telegram" href="https://t.me/silkandnail_demo" target="_blank" rel="noopener">Telegram</a>
+            <a class="soc-btn ig" data-track="instagram" href="https://instagram.com/silkandnail.demo" target="_blank" rel="noopener">Instagram</a>
+          </div>
+
+          <div class="map-card">
+            <div class="map-pin">📍</div>
+            <div style="font-weight:800" data-i18n="mapAddr">ул. Достык, 18 • г. Астана (демо)</div>
+            <a href="https://2gis.kz/astana" target="_blank" rel="noopener" class="btn-main" style="margin-top:14px;width:auto;padding:12px 22px;" data-i18n="gisBtn">➤ Проложить маршрут в 2ГИС</a>
           </div>
         </div>
 
-        <form id="bookingForm">
+        <form class="info-card" id="bookingForm">
           <div class="form-grid">
             <div class="full">
-              <label for="doctor" data-i18n="lblDoctor">Специалист</label>
-              <select id="doctor">
-                <option value="Д-р Алина Серікқызы">Д-р Алина Серікқызы</option>
-                <option value="Д-р Тимур Нұрланов">Д-р Тимур Нұрланов</option>
-                <option value="Д-р Дарья Волкова">Д-р Дарья Волкова</option>
+              <label for="master" data-i18n="lblMaster">Мастер</label>
+              <select id="master">
+                <option value="Айдана Сәбитқызы">Айдана Сәбитқызы</option>
+                <option value="Марина Соколова">Марина Соколова</option>
+                <option value="Камила Төлегенова">Камила Төлегенова</option>
               </select>
             </div>
             <div class="full">
               <label for="service" data-i18n="lblService">Услуга</label>
               <select id="service">
-                <option value="Имплантация «под ключ»">Имплантация «под ключ»</option>
-                <option value="Профессиональная чистка">Профессиональная чистка</option>
-                <option value="Лечение кариеса">Лечение кариеса</option>
-                <option value="Элайнеры и брекеты">Элайнеры и брекеты</option>
+                <option value="Маникюр + гель-лак">Маникюр + гель-лак — 9 500 ₸</option>
+                <option value="Смарт-педикюр + покрытие">Смарт-педикюр + покрытие — 13 000 ₸</option>
+                <option value="Наращивание ногтей">Наращивание ногтей — 14 500 ₸</option>
+                <option value="Комплекс в 4 руки">Комплекс в 4 руки — 21 000 ₸</option>
               </select>
             </div>
             <div>
-              <label for="name" data-i18n="lblName">Имя</label>
-              <input type="text" id="name" placeholder="Айсултан" required>
+              <label for="name" data-i18n="lblName">Ваше имя</label>
+              <input type="text" id="name" placeholder="Алина" required>
             </div>
             <div>
-              <label for="phone" data-i18n="lblPhone">Телефон</label>
+              <label for="phone" data-i18n="lblPhone">Номер телефона</label>
               <input type="tel" id="phone" placeholder="+7 (700) 000-00-00" required>
             </div>
             <div>
@@ -498,163 +731,232 @@
               <input type="date" id="date" required>
             </div>
             <div>
-              <label for="slot" data-i18n="lblSlot">Свободное время</label>
+              <label for="slot" data-i18n="lblSlot">Время</label>
               <select id="slot">
                 <option value="10:00">10:00</option>
                 <option value="12:30">12:30</option>
-                <option value="15:00">15:00</option>
-                <option value="17:30">17:30</option>
+                <option value="15:30">15:30</option>
+                <option value="18:00">18:00</option>
               </select>
             </div>
           </div>
-          <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="submitBtn">Отправить заявку в WhatsApp</button>
+          <button type="submit" class="btn-main" data-i18n="submitBtn">Записаться через WhatsApp</button>
         </form>
       </div>
     </section>
 
     <section id="analytics">
-      <div class="section-head">
-        <h2 data-i18n="anTitle">5. Аналитика (демо-счётчик)</h2>
-        <p data-i18n="anDesc">Считает клики по WhatsApp, звонкам и заявкам в браузере клиента (можно подключить GA4 / Яндекс.Метрику).</p>
+      <div class="sec-head">
+        <h2 data-i18n="statTitle">Аналитика (демо-счётчик)</h2>
+        <p data-i18n="statSub">Локально считает клики по WhatsApp, звонкам и заявкам (localStorage)</p>
       </div>
-      <div class="analytics-bar">
-        <div>
-          <div class="stat-num" id="statWa">0</div>
-          <div class="stat-label" data-i18n="statWaLbl">Переходов в WhatsApp</div>
-        </div>
-        <div>
-          <div class="stat-num" id="statPhone">0</div>
-          <div class="stat-label" data-i18n="statPhoneLbl">Нажатий на телефон</div>
-        </div>
-        <div>
-          <div class="stat-num" id="statLeads">0</div>
-          <div class="stat-label" data-i18n="statLeadsLbl">Отправленных заявок</div>
-        </div>
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num" id="sWa">0</div><div class="stat-lbl" data-i18n="sWaLbl">Переходов в WhatsApp</div></div>
+        <div class="stat-card"><div class="stat-num" id="sPhone">0</div><div class="stat-lbl" data-i18n="sPhoneLbl">Нажатий на телефон</div></div>
+        <div class="stat-card"><div class="stat-num" id="sLeads">0</div><div class="stat-lbl" data-i18n="sLeadsLbl">Заявок отправлено</div></div>
       </div>
     </section>
   </main>
 
   <footer class="container">
-    <div data-i18n="footLeft">© 2026 LUMI DENTAL • Вымышленный макет для портфолио</div>
-    <div data-i18n="footRight">Не является публичной офертой или действующей лицензией</div>
+    <div>© 2026 SILK &amp; NAIL STUDIO • Демо-шаблон</div>
+    <div data-i18n="footNote">Вымышленные данные и заглушки для показа клиентам</div>
   </footer>
 
   <script>
-    const I18N = {
+    const PRICES = {
       ru: {
-        title: "LUMI DENTAL — Демо-клиника (KZ / RU / EN)",
-        navDoctors: "Врачи", navServices: "Услуги", navTrust: "Доверие", navBooking: "Запись", ctaShort: "Записаться",
-        heroTag: "Демо-шаблон • Вымышленная клиника (Астана)",
-        heroTitle: "Бережная стоматология с онлайн-записью за 30 секунд",
-        heroDesc: "Шаблон для презентации клиентам: профили врачей, каталог процедур, лицензии, отзывы, выбор слота и счётчик кликов.",
-        heroBtn: "Записаться на приём",
-        imgHero: "Здесь будет ваша картинка", imgHeroHint: "Главное фото клиники или ресепшена (демо)",
-        imgSlot: "Здесь будет ваша картинка", imgDoctor: "Здесь будет ваша картинка",
-        imgCabinet: "Кабинет №1", imgEquip: "КЛКТ / сканер", imgSterile: "Стерилизация",
-        doctorsTitle: "1. Презентация врачей", doctorsDesc: "Вымышленные специалисты для примера: фото-заглушки, образование, стаж и специализация.",
-        doc1Spec: "Терапия • Стаж 9 лет", doc1Name: "Д-р Алина Серікқызы", doc1Bio: "Вымышленный профиль. Эстетические реставрации и лечение каналов.",
-        doc2Spec: "Имплантология • Стаж 12 лет", doc2Name: "Д-р Тимур Нұрланов", doc2Bio: "Вымышленный профиль. Цифровая навигация и имплантация.",
-        doc3Spec: "Ортодонтия • Стаж 7 лет", doc3Name: "Д-р Дарья Волкова", doc3Bio: "Вымышленный профиль. Элайнеры и брекет-системы.",
-        servicesTitle: "2. Подробный каталог услуг", servicesDesc: "Фильтр по направлениям — в реальном заказе каждое направление можно вынести на отдельную страницу.",
-        fAll: "Все", fImplant: "Имплантация", fHygiene: "Чистка", fCaries: "Лечение кариеса", fOrtho: "Ортодонтия",
-        s1Title: "Имплантация «под ключ»", s1Desc: "3D-планирование, титановый корень и временная коронка.",
-        s2Title: "Профессиональная чистка", s2Desc: "Ультразвук, AirFlow, полировка и реминерализация.",
-        s3Title: "Лечение кариеса", s3Desc: "Эстетические пломбы под естественный оттенок зуба.",
-        s4Title: "Элайнеры и брекеты", s4Desc: "Цифровой слепок, план выравнивания и контроль.",
-        trustTitle: "3. Формирование доверия", trustDesc: "Заглушки под фото, вымышленная лицензия (без юридических прав), оборудование и отзывы.",
-        licMeta: "Лицензия (демо)", licTitle: "№ KZ-DEMO-000000", licDesc: "Вымышленный номер для макета; при запуске ставится реальный.",
-        eqMeta: "Оборудование", eqTitle: "3D-томограф и оптика", eqDesc: "Цифровая диагностика и контроль стерилизации.",
-        revMeta: "Отзывы (демо)", revTitle: "«Всё объяснили до начала»", revDesc: "Мадина К. (вымышленный отзыв): понятная смета и запись без ожидания.",
-        bookTitle: "4. Удобная запись", bookDesc: "Выберите специалиста, услугу и свободное время — заявка уйдёт в WhatsApp.",
-        addrLabel: "Адрес:", addrVal: "г. Астана, пр. Мәңгілік Ел, 42 (вымышленный)",
-        hoursLabel: "График:", hoursVal: "Пн–Вс, 09:00 – 21:00", phoneLabel: "Телефон:",
-        lblDoctor: "Специалист", lblService: "Услуга", lblName: "Имя", lblPhone: "Телефон", lblDate: "Дата", lblSlot: "Свободное время",
-        submitBtn: "Отправить заявку в WhatsApp",
-        anTitle: "5. Аналитика (демо-счётчик)", anDesc: "Считает клики по WhatsApp, звонкам и заявкам в браузере.",
-        statWaLbl: "Переходов в WhatsApp", statPhoneLbl: "Нажатий на телефон", statLeadsLbl: "Отправленных заявок",
-        footLeft: "© 2026 LUMI DENTAL • Вымышленный макет для портфолио",
-        footRight: "Не является публичной офертой или действующей лицензией"
+        manicure: [
+          ["Снятие старого покрытия", "2 000 ₸"],
+          ["Гигиенический маникюр (без покрытия)", "6 000 ₸"],
+          ["Маникюр + однотонный гель-лак", "9 500 ₸"],
+          ["Укрепление гелем / выравнивание", "2 500 ₸"],
+          ["Френч / лёгкий дизайн", "2 000 ₸"]
+        ],
+        pedicure: [
+          ["Эстетический педикюр (пальчики)", "9 000 ₸"],
+          ["Смарт-педикюр (стопы + покрытие)", "13 000 ₸"],
+          ["Обработка стоп без покрытия", "8 500 ₸"]
+        ],
+        care: [
+          ["Наращивание ногтей (верхние формы)", "14 500 ₸"],
+          ["Коррекция наращивания", "11 500 ₸"],
+          ["Парафинотерапия рук", "3 500 ₸"]
+        ],
+        combo: [
+          ["Маникюр + педикюр (в 4 руки)", "21 000 ₸"],
+          ["Первый визит (−15% на базу)", "от 8 000 ₸"]
+        ]
       },
       kk: {
-        title: "LUMI DENTAL — Демо-клиника (KZ / RU / EN)",
-        navDoctors: "Дәрігерлер", navServices: "Қызметтер", navTrust: "Сенім", navBooking: "Жазылу", ctaShort: "Жазылу",
-        heroTag: "Демо-үлгі • Ойдан шығарылған клиника (Астана)",
-        heroTitle: "30 секундта онлайн жазылуға болатын стоматология",
-        heroDesc: "Клиентке көрсетуге арналған үлгі: дәрігерлер, қызмет каталогі, лицензия, пікірлер, уақыт таңдау және аналитика.",
-        heroBtn: "Қабылдауға жазылу",
-        imgHero: "Мұнда сіздің суретіңіз болады", imgHeroHint: "Клиниканың бас фотосы (демо)",
-        imgSlot: "Мұнда сіздің суретіңіз болады", imgDoctor: "Мұнда сіздің суретіңіз болады",
-        imgCabinet: "№1 кабинет", imgEquip: "КЛКТ / сканер", imgSterile: "Залалсыздандыру",
-        doctorsTitle: "1. Дәрігерлер таныстырылымы", doctorsDesc: "Мысал үшін ойдан шығарылған мамандар мен сурет орны.",
-        doc1Spec: "Терапия • 9 жыл өтіл", doc1Name: "Д-р Алина Серікқызы", doc1Bio: "Демо-профиль. Эстетикалық реставрация және емдеу.",
-        doc2Spec: "Имплантология • 12 жыл өтіл", doc2Name: "Д-р Тимур Нұрланов", doc2Bio: "Демо-профиль. Цифрлық навигация және имплантация.",
-        doc3Spec: "Ортодонтия • 7 жыл өтіл", doc3Name: "Д-р Дарья Волкова", doc3Bio: "Демо-профиль. Элайнерлер және брекет жүйелері.",
-        servicesTitle: "2. Қызметтер каталогі", servicesDesc: "Бағыт бойынша сүзгі — тапсырыста бөлек бетке шығаруға болады.",
-        fAll: "Барлығы", fImplant: "Имплантация", fHygiene: "Тазалау", fCaries: "Кариесті емдеу", fOrtho: "Ортодонтия",
-        s1Title: "«Кілт астындағы» имплантация", s1Desc: "3D-жоспарлау, титан имплант және уақытша қаптама.",
-        s2Title: "Кәсіби тазалау", s2Desc: "Ультрадыбыс, AirFlow және эмальді қалпына келтіру.",
-        s3Title: "Кариесті емдеу", s3Desc: "Тіс түсіне сай эстетикалық пломбалар.",
-        s4Title: "Элайнер мен брекет", s4Desc: "Цифрлық із, түзету жоспары және бақылау.",
-        trustTitle: "3. Сенім қалыптастыру", trustDesc: "Сурет орындары, ойдан шығарылған лицензия, жабдық және пікірлер.",
-        licMeta: "Лицензия (демо)", licTitle: "№ KZ-DEMO-000000", licDesc: "Макетке арналған нөмір; іске қосқанда нақтысы қойылады.",
-        eqMeta: "Жабдық", eqTitle: "3D-томограф және оптика", eqDesc: "Цифрлық диагностика және стерильділік бақылауы.",
-        revMeta: "Пікірлер (демо)", revTitle: "«Бәрін алдын ала түсіндірді»", revDesc: "Мадина Қ. (демо-пікір): ашық смета және кезексіз жазылу.",
-        bookTitle: "4. Ыңғайлы жазылу", bookDesc: "Дәрігерді, қызметті және уақытты таңдаңыз — өтінім WhatsApp-қа жіберіледі.",
-        addrLabel: "Мекенжай:", addrVal: "Астана қ., Мәңгілік Ел даңғылы, 42 (демо)",
-        hoursLabel: "Кесте:", hoursVal: "Дс–Жс, 09:00 – 21:00", phoneLabel: "Телефон:",
-        lblDoctor: "Маман", lblService: "Қызмет", lblName: "Атыңыз", lblPhone: "Телефон", lblDate: "Күні", lblSlot: "Бос уақыт",
-        submitBtn: "WhatsApp-қа өтінім жіберу",
-        anTitle: "5. Аналитика (демо-есептегіш)", anDesc: "WhatsApp, қоңырау және өтінім басуларын санайды.",
-        statWaLbl: "WhatsApp өтулері", statPhoneLbl: "Телефон басулары", statLeadsLbl: "Жіберілген өтінімдер",
-        footLeft: "© 2026 LUMI DENTAL • Портфолиоға арналған демо-макет",
-        footRight: "Жария оферта немесе қолданыстағы лицензия емес"
+        manicure: [
+          ["Ескі жабынды алу", "2 000 ₸"],
+          ["Гигиеналық маникюр", "6 000 ₸"],
+          ["Маникюр + гель-лак", "9 500 ₸"],
+          ["Гельмен нығайту", "2 500 ₸"],
+          ["Френч / жеңіл дизайн", "2 000 ₸"]
+        ],
+        pedicure: [
+          ["Эстетикалық педикюр", "9 000 ₸"],
+          ["Смарт-педикюр + жабын", "13 000 ₸"],
+          ["Табанды жабынсыз өңдеу", "8 500 ₸"]
+        ],
+        care: [
+          ["Тырнақ өсіру", "14 500 ₸"],
+          ["Түзету", "11 500 ₸"],
+          ["Қолға парафинотерапия", "3 500 ₸"]
+        ],
+        combo: [
+          ["Маникюр + педикюр (4 қолмен)", "21 000 ₸"],
+          ["Алғашқы келу (−15%)", "8 000 ₸-ден"]
+        ]
       },
       en: {
-        title: "LUMI DENTAL — Demo Clinic (KZ / RU / EN)",
-        navDoctors: "Doctors", navServices: "Services", navTrust: "Trust", navBooking: "Booking", ctaShort: "Book now",
-        heroTag: "Demo template • Fictional clinic (Astana)",
-        heroTitle: "Gentle dentistry with 30-second online booking",
-        heroDesc: "Client pitch template: doctor profiles, service catalog, mock license, reviews, time slots, and click analytics.",
-        heroBtn: "Book an appointment",
-        imgHero: "Your image will be here", imgHeroHint: "Main clinic or reception photo (demo)",
-        imgSlot: "Your image will be here", imgDoctor: "Your image will be here",
-        imgCabinet: "Room 1", imgEquip: "CBCT / Scanner", imgSterile: "Sterilization",
-        doctorsTitle: "1. Doctors presentation", doctorsDesc: "Fictional doctors for demo purposes with image placeholders.",
-        doc1Spec: "Therapy • 9 yrs exp", doc1Name: "Dr. Alina Serikkyzy", doc1Bio: "Fictional profile. Restorative and endodontic care.",
-        doc2Spec: "Implantology • 12 yrs exp", doc2Name: "Dr. Timur Nurlanov", doc2Bio: "Fictional profile. Guided implants and bone grafts.",
-        doc3Spec: "Orthodontics • 7 yrs exp", doc3Name: "Dr. Darya Volkova", doc3Bio: "Fictional profile. Aligners and braces.",
-        servicesTitle: "2. Service catalog", servicesDesc: "Filter by specialty — can be split into separate pages for a client.",
-        fAll: "All", fImplant: "Implants", fHygiene: "Hygiene", fCaries: "Fillings", fOrtho: "Orthodontics",
-        s1Title: "Turnkey implants", s1Desc: "3D planning, titanium fixture, and temporary crown.",
-        s2Title: "Professional cleaning", s2Desc: "Ultrasonic scaling, AirFlow, and remineralization.",
-        s3Title: "Cavity treatment", s3Desc: "Tooth-colored aesthetic composite fillings.",
-        s4Title: "Aligners & braces", s4Desc: "Digital scan, treatment plan, and checkups.",
-        trustTitle: "3. Trust signals", trustDesc: "Image placeholders, non-binding mock license, equipment, and reviews.",
-        licMeta: "License (demo)", licTitle: "No. KZ-DEMO-000000", licDesc: "Placeholder ID for demos; replace with real clinic license.",
-        eqMeta: "Equipment", eqTitle: "3D CBCT & optics", eqDesc: "Digital diagnostics and sterilization logs.",
-        revMeta: "Reviews (demo)", revTitle: "“Clear plan from day one”", revDesc: "Madina K. (fictional review): upfront pricing and fast booking.",
-        bookTitle: "4. Easy booking", bookDesc: "Pick a doctor, service, and slot — opens WhatsApp with a prefilled message.",
-        addrLabel: "Address:", addrVal: "Astana, Mangilik El Ave 42 (fictional)",
-        hoursLabel: "Hours:", hoursVal: "Mon–Sun, 09:00 – 21:00", phoneLabel: "Phone:",
-        lblDoctor: "Specialist", lblService: "Service", lblName: "Name", lblPhone: "Phone", lblDate: "Date", lblSlot: "Available slot",
-        submitBtn: "Send request via WhatsApp",
-        anTitle: "5. Analytics (demo counter)", anDesc: "Tracks WhatsApp, phone, and form clicks in local storage.",
-        statWaLbl: "WhatsApp clicks", statPhoneLbl: "Phone clicks", statLeadsLbl: "Submitted requests",
-        footLeft: "© 2026 LUMI DENTAL • Fictional portfolio mockup",
-        footRight: "Not a public offer or active legal license"
+        manicure: [
+          ["Gel removal", "2 000 ₸"],
+          ["Clean manicure (no polish)", "6 000 ₸"],
+          ["Manicure + gel polish", "9 500 ₸"],
+          ["Builder gel overlay", "2 500 ₸"],
+          ["French / minimalist art", "2 000 ₸"]
+        ],
+        pedicure: [
+          ["Aesthetic pedicure", "9 000 ₸"],
+          ["Smart pedicure + polish", "13 000 ₸"],
+          ["Foot care only", "8 500 ₸"]
+        ],
+        care: [
+          ["Nail extensions", "14 500 ₸"],
+          ["Extension infill", "11 500 ₸"],
+          ["Paraffin hand spa", "3 500 ₸"]
+        ],
+        combo: [
+          ["4-hand mani + pedi", "21 000 ₸"],
+          ["First visit (−15% demo)", "from 8 000 ₸"]
+        ]
       }
     };
 
-    const STATS_KEY = "lumi_demo_stats_v1";
+    const I18N = {
+      ru: {
+        brandSub: "Маникюр и педикюр", navBook: "Запись на\nприём",
+        promo: "✦ АКЦИЯ: −15% на первый визит (маникюр + покрытие)",
+        heroTitle: "Аккуратный маникюр и педикюр в Астане",
+        heroDesc: "Демо-шаблон студии для презентации клиентам: прайс по вкладкам, мастера, отзывы, 2ГИС и запись в WhatsApp.",
+        btnPrices: "Узнать стоимость", btnWa: "💬 Консультация в WhatsApp",
+        imgSlot: "Здесь будет ваша картинка", imgHeroHint: "Интерьер студии или фото покрытия (демо)",
+        priceTitle: "Прайс-лист на услуги", priceDesc: "Актуальные цены на услуги студии в тенге (демо-данные)",
+        tabMani: "💅 Маникюр", tabPedi: "🦶 Педикюр", tabCare: "✨ Уход и наращивание", tabCombo: "🤍 Комплексы",
+        priceNote: "Точная стоимость зависит от длины и дизайна — уточняется перед началом.",
+        mastersTitle: "Наши мастера", mastersDesc: "Вымышленные профили с заглушками под фото для быстрой замены под клиента",
+        m1Role: "ТОП-МАСТЕР МАНИКЮРА", m1Name: "Айдана Сәбитқызы", m1Desc: "Стаж 6 лет. Комбинированный маникюр и чистый френч.",
+        m2Role: "СПЕЦИАЛИСТ ПЕДИКЮРА", m2Name: "Марина Соколова", m2Desc: "Стаж 8 лет. Смарт-педикюр и восстановление стоп.",
+        m3Role: "МАСТЕР НАРАЩИВАНИЯ", m3Name: "Камила Төлегенова", m3Desc: "Стаж 5 лет. Моделирование и минимализм.",
+        revTitle: "Отзывы наших гостей", revSub: "Вымышленные отзывы для демонстрации структуры",
+        rev1: "Делала маникюр у Айданы — форма идеальная, покрытие держится больше трёх недель.",
+        rev2: "Очень уютная студия, крафт-пакет вскрыли при мне. Записалась в WhatsApp за минуту.",
+        rev3: "Смарт-педикюр у Марины — стопы мягкие, всё аккуратно и без спешки.",
+        t1Title: "Стерильность (демо)", t1Desc: "3 этапа обработки, автоклав класса B, одноразовые расходники.",
+        t2Title: "Реестр / отметка (демо)", t2Desc: "Вымышленная пометка № KZ-DEMO-000 (без юридических прав).",
+        t3Title: "Гарантия 7 дней", t3Desc: "Бесплатная коррекция при сколе или отслойке в первую неделю.",
+        faqTitle: "Частые вопросы", faqSub: "Отвечаем на то, что спрашивают перед визитом",
+        q1: "Сколько длится маникюр с покрытием?", a1: "В среднем 1 час 30 минут — 2 часа.",
+        q2: "Безопасны ли инструменты?", a2: "Пакет открывается при вас после стерилизации.",
+        q3: "Как перенести запись?", a3: "Напишите в WhatsApp минимум за 3 часа до визита.",
+        bookTitle: "Запишитесь на приём", bookSub: "Выберите услугу, мастера и время — заявка уйдёт в WhatsApp",
+        addrLbl: "Адрес", addrVal: "г. Астана, ул. Достык, 18 (вымышленный)",
+        hoursLbl: "График работы", hoursVal: "Ежедневно с 09:00 до 21:00",
+        mapAddr: "ул. Достык, 18 • г. Астана (демо)", gisBtn: "➤ Проложить маршрут в 2ГИС",
+        lblMaster: "Мастер", lblService: "Услуга", lblName: "Ваше имя", lblPhone: "Номер телефона", lblDate: "Дата", lblSlot: "Время",
+        submitBtn: "Записаться через WhatsApp",
+        statTitle: "Аналитика (демо-счётчик)", statSub: "Локально считает клики по WhatsApp, звонкам и заявкам",
+        sWaLbl: "Переходов в WhatsApp", sPhoneLbl: "Нажатий на телефон", sLeadsLbl: "Заявок отправлено",
+        footNote: "Вымышленные данные и заглушки для показа клиентам"
+      },
+      kk: {
+        brandSub: "Маникюр және педикюр", navBook: "Қабылдауға\nжазылу",
+        promo: "✦ АКЦИЯ: алғашқы келуге −15% (маникюр + жабын)",
+        heroTitle: "Астанадағы ұқыпты маникюр және педикюр",
+        heroDesc: "Клиентке көрсетуге арналған демо-үлгі: қойындылы бағалар, шеберлер, пікірлер, 2ГИС және WhatsApp.",
+        btnPrices: "Бағасын білу", btnWa: "💬 WhatsApp-та кеңес алу",
+        imgSlot: "Мұнда сіздің суретіңіз болады", imgHeroHint: "Студия фотосы немесе үлгі (демо)",
+        priceTitle: "Қызметтер бағасы", priceDesc: "Теңгемен көрсетілген демо-прайс",
+        tabMani: "💅 Маникюр", tabPedi: "🦶 Педикюр", tabCare: "✨ Күтім және өсіру", tabCombo: "🤍 Кешендер",
+        priceNote: "Нақты баға ұзындық пен дизайнға байланысты.",
+        mastersTitle: "Біздің шеберлер", mastersDesc: "Сурет орны бар ойдан шығарылған профильдер",
+        m1Role: "ТОП-ШЕБЕР", m1Name: "Айдана Сәбитқызы", m1Desc: "6 жыл тәжірибе. Таза маникюр және френч.",
+        m2Role: "ПЕДИКЮР ШЕБЕРІ", m2Name: "Марина Соколова", m2Desc: "8 жыл тәжірибе. Смарт-педикюр.",
+        m3Role: "ӨСІРУ ШЕБЕРІ", m3Name: "Камила Төлегенова", m3Desc: "5 жыл тәжірибе. Минимализм.",
+        revTitle: "Қонақтар пікірі", revSub: "Құрылымды көрсетуге арналған демо-пікірлер",
+        rev1: "Айданаға жасалған маникюр 3 аптадан астам мінсіз тұрды.",
+        rev2: "Студия өте жайлы, пакет көзімше ашылды. WhatsApp-пен тез жазылдым.",
+        rev3: "Маринаның смарт-педикюрі өте ұқыпты әрі жайлы.",
+        t1Title: "Залалсыздандыру (демо)", t1Desc: "3 кезеңді өңдеу және автоклав бақылауы.",
+        t2Title: "Тіркеу белгісі (демо)", t2Desc: "№ KZ-DEMO-000 (заңды күші жоқ).",
+        t3Title: "7 күн кепілдік", t3Desc: "Алғашқы аптада тегін түзету.",
+        faqTitle: "Жиі қойылатын сұрақтар", faqSub: "Келу алдындағы негізгі сұрақтар",
+        q1: "Маникюр қанша уақыт алады?", a1: "Орта есеппен 1.5–2 сағат.",
+        q2: "Құралдар қауіпсіз бе?", a2: "Пакет сіздің көзіңізше ашылады.",
+        q3: "Жазбаны қалай ауыстыруға болады?", a3: "Кемінде 3 сағат бұрын WhatsApp-қа жазыңыз.",
+        bookTitle: "Қабылдауға жазылыңыз", bookSub: "Қызметті, шеберді және уақытты таңдаңыз",
+        addrLbl: "Мекенжай", addrVal: "Астана қ., Достық көшесі, 18 (демо)",
+        hoursLbl: "Жұмыс кестесі", hoursVal: "Күн сайын 09:00–21:00",
+        mapAddr: "Достық к., 18 • Астана (демо)", gisBtn: "➤ 2ГИС-те бағыт салу",
+        lblMaster: "Шебер", lblService: "Қызмет", lblName: "Атыңыз", lblPhone: "Телефон", lblDate: "Күні", lblSlot: "Уақыты",
+        submitBtn: "WhatsApp арқылы жазылу",
+        statTitle: "Аналитика (демо)", statSub: "WhatsApp, қоңырау және өтінім басуларын санайды",
+        sWaLbl: "WhatsApp өтулері", sPhoneLbl: "Телефон басулары", sLeadsLbl: "Жіберілген өтінімдер",
+        footNote: "Клиентке көрсетуге арналған демо-деректер"
+      },
+      en: {
+        brandSub: "Manicure & Pedicure", navBook: "Book\nvisit",
+        promo: "✦ OFFER: −15% on first visit (mani + gel)",
+        heroTitle: "Clean manicure & pedicure in Astana",
+        heroDesc: "Client demo template: tabbed pricing, artists, reviews, 2GIS map, and WhatsApp booking.",
+        btnPrices: "View pricing", btnWa: "💬 WhatsApp consultation",
+        imgSlot: "Your image will be here", imgHeroHint: "Studio interior or nail photo (demo)",
+        priceTitle: "Service price list", priceDesc: "Sample prices in KZT (demo)",
+        tabMani: "💅 Manicure", tabPedi: "🦶 Pedicure", tabCare: "✨ Care & Extensions", tabCombo: "🤍 Bundles",
+        priceNote: "Final price depends on length and art.",
+        mastersTitle: "Our artists", mastersDesc: "Fictional profiles with image placeholders",
+        m1Role: "LEAD NAIL ARTIST", m1Name: "Aidana Sabitkyzy", m1Desc: "6 yrs exp. Clean manicure & French.",
+        m2Role: "PEDICURE SPECIALIST", m2Name: "Marina Sokolova", m2Desc: "8 yrs exp. Smart pedicure & foot care.",
+        m3Role: "EXTENSIONS ARTIST", m3Name: "Kamila Tolegenova", m3Desc: "5 yrs exp. Sculpting & minimalism.",
+        revTitle: "Guest reviews", revSub: "Fictional reviews for layout demo",
+        rev1: "Aidana's manicure lasted over 3 weeks with zero chips.",
+        rev2: "Cozy studio, sterile pouch opened in front of me. Booked via WhatsApp.",
+        rev3: "Marina's smart pedicure was gentle and thorough.",
+        t1Title: "Sterilization (demo)", t1Desc: "3-stage hygiene and autoclave workflow.",
+        t2Title: "Registry note (demo)", t2Desc: "Mock ID KZ-DEMO-000 (non-legal).",
+        t3Title: "7-day warranty", t3Desc: "Complimentary fix within the first week.",
+        faqTitle: "FAQ", faqSub: "Common questions before booking",
+        q1: "How long does gel manicure take?", a1: "Usually 90–120 minutes.",
+        q2: "Are tools sterilized?", a2: "Sealed pouches opened at your chair.",
+        q3: "How to reschedule?", a3: "Message on WhatsApp at least 3 hours ahead.",
+        bookTitle: "Book an appointment", bookSub: "Pick service, artist, and slot — opens WhatsApp",
+        addrLbl: "Address", addrVal: "Astana, Dostyk St 18 (fictional)",
+        hoursLbl: "Hours", hoursVal: "Daily 09:00–21:00",
+        mapAddr: "Dostyk St 18 • Astana (demo)", gisBtn: "➤ Open route in 2GIS",
+        lblMaster: "Artist", lblService: "Service", lblName: "Your name", lblPhone: "Phone", lblDate: "Date", lblSlot: "Time",
+        submitBtn: "Book via WhatsApp",
+        statTitle: "Analytics (demo)", statSub: "Local counter for WhatsApp, calls, and leads",
+        sWaLbl: "WhatsApp clicks", sPhoneLbl: "Phone clicks", sLeadsLbl: "Requests sent",
+        footNote: "Fictional data and placeholders for client pitches"
+      }
+    };
+
+    let lang = "ru";
+    let tab = "manicure";
+    const STATS_KEY = "silk_nail_demo_stats_v1";
+
     function getStats() {
       try { return Object.assign({ wa: 0, phone: 0, leads: 0 }, JSON.parse(localStorage.getItem(STATS_KEY) || "{}")); }
       catch { return { wa: 0, phone: 0, leads: 0 }; }
     }
     function renderStats() {
       const s = getStats();
-      document.getElementById("statWa").textContent = s.wa;
-      document.getElementById("statPhone").textContent = s.phone;
-      document.getElementById("statLeads").textContent = s.leads;
+      document.getElementById("sWa").textContent = s.wa;
+      document.getElementById("sPhone").textContent = s.phone;
+      document.getElementById("sLeads").textContent = s.leads;
     }
     function track(type) {
       const s = getStats();
@@ -662,45 +964,47 @@
       localStorage.setItem(STATS_KEY, JSON.stringify(s));
       renderStats();
     }
-
-    function setLang(lang) {
+    function renderPrices() {
+      const rows = (PRICES[lang] && PRICES[lang][tab]) || PRICES.ru.manicure;
+      document.getElementById("priceList").innerHTML = rows.map(([n, p]) =>
+        `<div class="price-row"><span class="price-name">${n}</span><span class="price-val">${p}</span></div>`
+      ).join("");
+    }
+    function applyLang(next) {
+      lang = next;
       const dict = I18N[lang] || I18N.ru;
-      document.documentElement.lang = lang;
-      document.title = dict.title;
+      document.documentElement.lang = lang === "kk" ? "kk" : lang;
       document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.getAttribute("data-i18n");
-        if (dict[k]) el.textContent = dict[k];
+        const k = el.dataset.i18n;
+        if (dict[k]) el.innerHTML = dict[k].replace(/\n/g, "<br>");
       });
       document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      renderPrices();
     }
 
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => setLang(b.dataset.lang)));
+    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
+      tab = b.dataset.tab;
+      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.toggle("active", x === b));
+      renderPrices();
+    }));
     document.querySelectorAll("[data-track]").forEach((el) => el.addEventListener("click", () => track(el.dataset.track)));
-
-    document.querySelectorAll(".filter-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const f = btn.dataset.filter;
-        document.querySelectorAll(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
-        document.querySelectorAll("#servicesGrid .card").forEach((card) => {
-          card.style.display = (f === "all" || card.dataset.cat === f) ? "" : "none";
-        });
-      });
-    });
 
     document.getElementById("bookingForm").addEventListener("submit", (e) => {
       e.preventDefault();
       track("leads");
       track("wa");
-      const doc = document.getElementById("doctor").value;
-      const srv = document.getElementById("service").value;
-      const name = document.getElementById("name").value.trim();
-      const phone = document.getElementById("phone").value.trim();
-      const date = document.getElementById("date").value;
-      const slot = document.getElementById("slot").value;
-      const msg = `LUMI DENTAL (demo)\nDoctor: ${doc}\nService: ${srv}\nDate: ${date} ${slot}\nName: ${name}\nPhone: ${phone}`;
-      window.open(`https://wa.me/77005553535?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+      const m = document.getElementById("master").value;
+      const s = document.getElementById("service").value;
+      const n = document.getElementById("name").value.trim();
+      const ph = document.getElementById("phone").value.trim();
+      const d = document.getElementById("date").value;
+      const t = document.getElementById("slot").value;
+      const text = `SILK & NAIL STUDIO (demo)\nMaster: ${m}\nService: ${s}\nDate: ${d} ${t}\nName: ${n}\nPhone: ${ph}`;
+      window.open(`https://wa.me/77005553535?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     });
 
+    renderPrices();
     renderStats();
   </script>
 </body>
