@@ -1,1012 +1,647 @@
-
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SILK &amp; NAIL STUDIO — Демо-студия маникюра и педикюра</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALTAY BUU — Сауна и банный комплекс</title>
   <style>
     :root {
-      --bg: #f8f9fc;
-      --card: #ffffff;
-      --surface: #f1f4f9;
-      --navy: #141c47;
-      --navy-hover: #1f2b6b;
-      --text: #0f172a;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --accent: #0f766e;
-      --wa: #16a34a;
-      --tg: #0284c7;
-      --ig: #e11d48;
-      --star: #f59e0b;
+      --navy: #141c24;
+      --surface: #1b2530;
+      --surface-2: #222f3c;
+      --text: #f3f6f9;
+      --muted: #a6b4c2;
+      --accent: #d99b52;
+      --border: rgba(243, 246, 249, 0.14);
     }
 
-    * { box-sizing: border-box; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
-
     body {
-      margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--navy);
       color: var(--text);
       line-height: 1.55;
     }
 
-    .container {
-      max-width: 980px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
 
-    /* Шапка как на референсе */
     header {
-      position: sticky;
-      top: 0;
-      background: rgba(255, 255, 255, 0.95);
-      backdrop-filter: blur(10px);
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(12px);
+      background: rgba(20, 28, 36, 0.88);
       border-bottom: 1px solid var(--border);
-      z-index: 30;
     }
-
     .nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      min-height: 74px;
-      gap: 12px;
-      flex-wrap: wrap;
+      min-height: 70px; padding: 8px 0;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
     }
+    .brand-wrap { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
+    .brand-logo { width: 36px; height: 36px; flex: 0 0 auto; }
+    .brand { font-weight: 800; letter-spacing: 0.12em; }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--navy);
-    }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 14px;
-      letter-spacing: 0.04em;
-      line-height: 1.1;
-    }
-
-    .brand-sub {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      color: var(--muted);
-      text-transform: uppercase;
-    }
-
-    .nav-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
+    .nav-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     .icon-btn {
-      width: 38px;
-      height: 38px;
-      border-radius: 999px;
-      background: var(--surface);
-      color: var(--navy);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-decoration: none;
-      font-size: 15px;
-      font-weight: 700;
+      height: 36px; padding: 0 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); text-decoration: none; font-size: 12.5px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
+    .icon-btn:hover { border-color: var(--accent); }
 
     .lang-switch {
-      display: inline-flex;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      padding: 2px;
+      display: inline-flex; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 999px; padding: 2px;
     }
-
     .lang-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 800;
-      padding: 6px 9px;
-      border-radius: 999px;
-      cursor: pointer;
+      border: none; background: transparent; color: var(--muted);
+      font-size: 11px; font-weight: 800; padding: 6px 9px;
+      border-radius: 999px; cursor: pointer;
     }
-
-    .lang-btn.active {
-      background: var(--navy);
-      color: #fff;
-    }
+    .lang-btn.active { background: var(--navy); color: #fff; }
 
     .pill-btn {
-      background: var(--navy);
-      color: #fff;
-      text-decoration: none;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 700;
-      line-height: 1.15;
-      text-align: center;
+      background: var(--accent); color: #141c24; text-decoration: none;
+      padding: 9px 16px; border-radius: 999px; font-size: 13px; font-weight: 800;
+      border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
     }
 
-    /* Hero */
     .hero {
-      padding: 44px 0 36px;
-      text-align: center;
-    }
-
-    .promo-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: var(--navy);
-      color: #fff;
-      padding: 8px 16px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 20px;
-    }
-
-    h1 {
-      margin: 0 auto 14px;
-      max-width: 700px;
-      font-size: clamp(30px, 5.2vw, 46px);
-      line-height: 1.1;
-      letter-spacing: -0.025em;
-      color: var(--text);
-    }
-
-    .hero p {
-      margin: 0 auto 24px;
-      max-width: 560px;
-      color: var(--muted);
-      font-size: 16px;
-    }
-
-    .hero-btns {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      max-width: 420px;
-      margin: 0 auto 28px;
-    }
-
-    .btn-main, .btn-sec {
-      width: 100%;
-      padding: 15px 22px;
-      border-radius: 14px;
-      font-size: 15px;
-      font-weight: 700;
-      text-decoration: none;
-      border: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-    }
-
-    .btn-main { background: var(--navy); color: #fff; }
-    .btn-main:hover { background: var(--navy-hover); }
-    .btn-sec { background: #fff; color: var(--navy); border: 1px solid var(--border); }
-
-    /* Заглушки изображений */
-    .img-slot {
-      background: repeating-linear-gradient(
-        -45deg,
-        #eef2f7,
-        #eef2f7 12px,
-        #e2e8f0 12px,
-        #e2e8f0 24px
-      );
-      border: 1.5px dashed #94a3b8;
-      border-radius: 18px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 18px;
-      color: #334155;
-      gap: 4px;
-    }
-
-    .img-slot strong { font-size: 14px; }
-    .img-slot span { font-size: 12px; color: var(--muted); }
-    .hero-slot { min-height: 240px; max-width: 780px; margin: 0 auto; }
-    .master-slot { min-height: 240px; border-radius: 16px 16px 0 0; }
-
-    section { padding: 48px 0; }
-
-    .sec-head {
-      text-align: center;
-      margin-bottom: 24px;
-    }
-
-    .sec-head h2 {
-      margin: 0 0 6px;
-      font-size: clamp(24px, 3.8vw, 34px);
-      letter-spacing: -0.02em;
-    }
-
-    .sec-head p {
-      margin: 0 auto;
-      max-width: 540px;
-      color: var(--muted);
-      font-size: 15px;
-    }
-
-    /* Вкладки прайса */
-    .tabs {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      background: #fff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 11px 18px;
-      border-radius: 999px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .tab-btn.active {
-      background: var(--navy);
-      color: #fff;
-      border-color: var(--navy);
-    }
-
-    .price-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      overflow: hidden;
-    }
-
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      padding: 16px 20px;
+      position: relative; overflow: hidden;
+      padding: 72px 0 64px;
       border-bottom: 1px solid var(--border);
     }
+    #steamCanvas {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      z-index: 0; opacity: 0.85;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 700px; }
+    .tag {
+      display: inline-block; padding: 6px 12px; border-radius: 999px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--accent); font-size: 12px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 { font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.1; margin-bottom: 14px; }
+    .lead { color: var(--muted); font-size: 1.05rem; margin-bottom: 22px; }
+    .hero-row { display: flex; flex-wrap: wrap; gap: 10px; }
 
-    .price-row:last-child { border-bottom: none; }
-    .price-name { font-size: 15px; font-weight: 500; }
-    .price-val { font-size: 15px; font-weight: 800; color: var(--navy); white-space: nowrap; }
-
-    .price-note {
-      text-align: center;
-      color: var(--muted);
-      font-size: 13px;
-      margin-top: 12px;
+    .tabs-bar {
+      display: flex; gap: 10px; flex-wrap: wrap;
+      padding: 24px 0 8px;
+    }
+    .tab-btn {
+      padding: 10px 18px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--surface);
+      color: var(--muted); font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--accent); color: #141c24; border-color: var(--accent);
     }
 
-    /* Мастера */
-    .masters-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 18px;
+    section { padding: 54px 0; }
+    h2 { font-size: clamp(1.5rem, 3vw, 2.15rem); margin-bottom: 10px; }
+    h3 { font-size: 1.05rem; }
+    .sub { color: var(--muted); margin-bottom: 24px; }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .card-photo {
+      width: 100%; height: 158px; object-fit: cover; display: block;
+      background: var(--surface-2); border-bottom: 1px solid var(--border);
+    }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .price { color: var(--accent); font-weight: 800; font-size: 1.05rem; white-space: nowrap; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+
+    .menu-group { margin-top: 28px; }
+    .menu-group-title {
+      font-size: 1.2rem; color: var(--accent); margin-bottom: 14px;
+      padding-bottom: 6px; border-bottom: 1px solid var(--border);
     }
 
-    .master-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      overflow: hidden;
+    .booking {
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px;
     }
-
-    .master-body { padding: 18px; }
-    .master-role { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--accent); text-transform: uppercase; }
-    .master-name { margin: 4px 0 6px; font-size: 18px; font-weight: 800; }
-    .master-desc { margin: 0; color: var(--muted); font-size: 14px; }
-
-    /* Доверие и отзывы */
-    .rating-top {
-      text-align: center;
-      margin-bottom: 20px;
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--star);
+    .form-row {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px; margin: 18px 0 14px;
     }
-
-    .rating-top span { color: var(--text); margin-left: 6px; }
-
-    .reviews-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 14px;
+    select, input {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--navy); color: var(--text);
     }
+    .result { min-height: 24px; color: var(--accent); font-weight: 700; margin-top: 10px; }
 
-    .review-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .review-top {
-      display: flex;
-      justify-content: space-between;
-      font-size: 13px;
-      margin-bottom: 10px;
-      color: var(--muted);
-    }
-
-    .stars { color: var(--star); font-weight: 700; }
-    .review-card p { margin: 0; font-size: 14px; color: var(--text); }
-
-    .trust-cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 14px;
-      margin-top: 16px;
-    }
-
-    .info-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-    }
-
-    .info-card h3 { margin: 0 0 6px; font-size: 16px; }
-    .info-card p { margin: 0; font-size: 13px; color: var(--muted); }
-
-    /* FAQ */
-    .faq-list { display: grid; gap: 10px; }
-    details.faq-item {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 18px;
-    }
-    details.faq-item summary {
-      font-weight: 700;
-      cursor: pointer;
-      list-style: none;
-    }
-    details.faq-item p {
-      margin: 10px 0 0;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    /* Контакты, 2ГИС и запись */
-    .booking-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .contact-item {
-      display: flex;
-      gap: 12px;
-      margin-bottom: 14px;
-      align-items: flex-start;
-    }
-
-    .contact-ico {
-      width: 36px;
-      height: 36px;
-      border-radius: 999px;
-      background: var(--surface);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 15px;
-      flex-shrink: 0;
-    }
-
-    .map-card {
-      margin-top: 16px;
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 18px;
-      text-align: center;
-      background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-    }
-
-    .map-pin {
-      width: 46px;
-      height: 46px;
-      border-radius: 999px;
-      background: var(--navy);
-      color: #fff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 20px;
-      margin-bottom: 10px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .full { grid-column: 1 / -1; }
-    label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 5px; }
-    input, select {
-      width: 100%;
-      padding: 12px 13px;
-      border-radius: 12px;
-      border: 1px solid var(--border);
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-    }
-
-    .socials { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-    .soc-btn {
-      padding: 10px 14px;
-      border-radius: 10px;
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .wa { background: var(--wa); }
-    .tg { background: var(--tg); }
-    .ig { background: var(--ig); }
-
-    /* Аналитика */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .stat-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px;
-      text-align: center;
-    }
-
-    .stat-num { font-size: 28px; font-weight: 800; color: var(--navy); }
-    .stat-lbl { font-size: 13px; color: var(--muted); }
+    .contacts-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
 
     footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      color: var(--muted);
-      font-size: 13px;
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 10px;
+      border-top: 1px solid var(--border); padding: 26px 0;
+      color: var(--muted); font-size: 0.9rem;
     }
+    .foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
 
-    @media (max-width: 800px) {
-      .booking-grid, .stats-grid, .form-grid { grid-template-columns: 1fr; }
-    }
+    .hidden { display: none !important; }
   </style>
 </head>
 <body>
-
   <header>
     <div class="container nav">
-      <a href="#" class="brand">
-        <svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-          <rect width="36" height="36" rx="10" fill="#141c47"/>
-          <path d="M18 8.5C21.5 13 23.5 16.5 23.5 20.2C23.5 23.8 21.1 26.5 18 26.5C14.9 26.5 12.5 23.8 12.5 20.2C12.5 16.5 14.5 13 18 8.5Z" fill="#f8fafc"/>
-          <circle cx="18" cy="20.5" r="2.6" fill="#0f766e"/>
+      <a class="brand-wrap" href="#">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="11" fill="#222f3c" stroke="#d99b52" stroke-width="1.6"/>
+          <path d="M11 28 V20 A9 9 0 0 1 29 20 V28" fill="none" stroke="#f3f6f9" stroke-width="2"/>
+          <path d="M16 14 Q14 10 17 7 M24 14 Q26 10 23 7" fill="none" stroke="#d99b52" stroke-width="1.8" stroke-linecap="round"/>
         </svg>
-        <div>
-          <div class="brand-title">SILK &amp; NAIL STUDIO</div>
-          <div class="brand-sub" data-i18n="brandSub">Маникюр и педикюр</div>
-        </div>
+        <span class="brand">ALTAY BUU</span>
       </a>
-
       <div class="nav-actions">
+        <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a class="icon-btn" href="https://wa.me/77172000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="icon-btn" href="https://t.me/altaybuu_bot" target="_blank" rel="noopener">Telegram</a>
         <div class="lang-switch" role="group" aria-label="Language">
-          <button type="button" class="lang-btn" data-lang="kk">KZ</button>
-          <button type="button" class="lang-btn active" data-lang="ru">RU</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button class="lang-btn active" data-lang="ru">RU</button>
+          <button class="lang-btn" data-lang="kk">KK</button>
+          <button class="lang-btn" data-lang="en">EN</button>
         </div>
-        <a href="tel:+77005553535" class="icon-btn" data-track="phone" title="Call">📞</a>
-        <a href="https://instagram.com/silkandnail.demo" target="_blank" rel="noopener" class="icon-btn" data-track="instagram" title="Instagram">◎</a>
-        <a href="#booking" class="pill-btn" data-i18n="navBook">Запись на<br>приём</a>
+        <a class="pill-btn" href="#booking" id="navBook">Бронь</a>
       </div>
     </div>
   </header>
 
-  <main class="container">
+  <main>
     <section class="hero">
-      <div class="promo-pill" data-i18n="promo">✦ АКЦИЯ: −15% на первый визит (маникюр + покрытие)</div>
-      <h1 data-i18n="heroTitle">Аккуратный маникюр и педикюр в Астане</h1>
-      <p data-i18n="heroDesc">Демо-шаблон студии для презентации клиентам: стерильность по чек-листу, прайс по вкладкам, мастера и запись в WhatsApp.</p>
-      <div class="hero-btns">
-        <a href="#prices" class="btn-main" data-i18n="btnPrices">Узнать стоимость</a>
-        <a href="https://wa.me/77005553535" target="_blank" rel="noopener" class="btn-sec" data-track="whatsapp" data-i18n="btnWa">💬 Консультация в WhatsApp</a>
-      </div>
-      <div class="img-slot hero-slot">
-        <strong data-i18n="imgSlot">Здесь будет ваша картинка</strong>
-        <span data-i18n="imgHeroHint">Интерьер студии или фото готового покрытия (демо)</span>
-      </div>
-    </section>
-
-    <section id="prices">
-      <div class="sec-head">
-        <h2 data-i18n="priceTitle">Прайс-лист на услуги</h2>
-        <p data-i18n="priceDesc">Актуальные цены на услуги студии в тенге (демо-данные)</p>
-      </div>
-
-      <div class="tabs">
-        <button type="button" class="tab-btn active" data-tab="manicure" data-i18n="tabMani">💅 Маникюр</button>
-        <button type="button" class="tab-btn" data-tab="pedicure" data-i18n="tabPedi">🦶 Педикюр</button>
-        <button type="button" class="tab-btn" data-tab="care" data-i18n="tabCare">✨ Уход и наращивание</button>
-        <button type="button" class="tab-btn" data-tab="combo" data-i18n="tabCombo">🤍 Комплексы</button>
-      </div>
-
-      <div class="price-box" id="priceList"></div>
-      <div class="price-note" data-i18n="priceNote">Точная стоимость зависит от длины и дизайна — уточняется перед началом.</div>
-    </section>
-
-    <section id="masters">
-      <div class="sec-head">
-        <h2 data-i18n="mastersTitle">Наши мастера</h2>
-        <p data-i18n="mastersDesc">Вымышленные профили с заглушками под фото для быстрой замены под клиента</p>
-      </div>
-
-      <div class="masters-grid">
-        <article class="master-card">
-          <div class="img-slot master-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span>3:4</span></div>
-          <div class="master-body">
-            <div class="master-role" data-i18n="m1Role">ТОП-МАСТЕР МАНИКЮРА</div>
-            <h3 class="master-name" data-i18n="m1Name">Айдана Сәбитқызы</h3>
-            <p class="master-desc" data-i18n="m1Desc">Стаж 6 лет. Комбинированный маникюр, укрепление гелем и чистый френч.</p>
-          </div>
-        </article>
-
-        <article class="master-card">
-          <div class="img-slot master-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span>3:4</span></div>
-          <div class="master-body">
-            <div class="master-role" data-i18n="m2Role">СПЕЦИАЛИСТ ПЕДИКЮРА</div>
-            <h3 class="master-name" data-i18n="m2Name">Марина Соколова</h3>
-            <p class="master-desc" data-i18n="m2Desc">Стаж 8 лет. Смарт-педикюр, бережная обработка стоп и восстановление.</p>
-          </div>
-        </article>
-
-        <article class="master-card">
-          <div class="img-slot master-slot"><strong data-i18n="imgSlot">Здесь будет ваша картинка</strong><span>3:4</span></div>
-          <div class="master-body">
-            <div class="master-role" data-i18n="m3Role">МАСТЕР НАРАЩИВАНИЯ</div>
-            <h3 class="master-name" data-i18n="m3Name">Камила Төлегенова</h3>
-            <p class="master-desc" data-i18n="m3Desc">Стаж 5 лет. Моделирование на верхних формах и минималистичный дизайн.</p>
-          </div>
-        </article>
+      <canvas id="steamCanvas"></canvas>
+      <div class="container hero-inner">
+        <span class="tag" id="heroTag">Астана • 24/7</span>
+        <h1 id="heroTitle">Пар, тишина и восстановление</h1>
+        <p class="lead" id="heroLead">Приватные банные залы, ритуалы парения и кухня прямо в зал.</p>
+        <div class="hero-row">
+          <a class="pill-btn" href="#booking" id="heroCta">Рассчитать бронь</a>
+          <a class="icon-btn" href="#menuSection" id="heroMenu">Открыть меню</a>
+        </div>
       </div>
     </section>
 
-    <section id="reviews">
-      <div class="sec-head">
-        <h2 data-i18n="revTitle">Отзывы наших гостей</h2>
-        <div class="rating-top">★★★★★ <span>5.0</span></div>
-        <p data-i18n="revSub">Вымышленные отзывы для демонстрации структуры</p>
+    <div class="container">
+      <div class="tabs-bar" role="tablist">
+        <button class="tab-btn active" data-tab="roomsTab" id="tabRoomsBtn">Залы и услуги</button>
+        <button class="tab-btn" data-tab="menuTab" id="tabMenuBtn">Меню</button>
       </div>
+    </div>
 
-      <div class="reviews-grid">
-        <article class="review-card">
-          <div class="review-top"><span class="stars">★★★★★</span><span>27 июня 2026</span></div>
-          <p data-i18n="rev1">Делала маникюр у Айданы — форма идеальная, покрытие держится без сколов больше трёх недель.</p>
-        </article>
-        <article class="review-card">
-          <div class="review-top"><span class="stars">★★★★★</span><span>17 июня 2026</span></div>
-          <p data-i18n="rev2">Очень уютная студия, крафт-пакет вскрыли при мне. Записалась в WhatsApp за минуту.</p>
-        </article>
-        <article class="review-card">
-          <div class="review-top"><span class="stars">★★★★★</span><span>16 июня 2026</span></div>
-          <p data-i18n="rev3">Смарт-педикюр у Марины — стопы мягкие, всё аккуратно и без спешки.</p>
-        </article>
-      </div>
+    <div id="roomsTab">
+      <section id="rooms">
+        <div class="container">
+          <h2 id="roomsTitle">Залы и тарифы</h2>
+          <p class="sub" id="roomsSub">Почасовая аренда закрытого зала для компании.</p>
+          <div class="grid" id="roomsGrid"></div>
+        </div>
+      </section>
 
-      <div class="trust-cards">
-        <article class="info-card">
-          <h3 data-i18n="t1Title">Стерильность (демо)</h3>
-          <p data-i18n="t1Desc">3 этапа обработки, автоклав класса B, одноразовые расходники.</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="t2Title">Реестр / отметка (демо)</h3>
-          <p data-i18n="t2Desc">Вымышленная пометка № KZ-DEMO-000 (без юридических прав).</p>
-        </article>
-        <article class="info-card">
-          <h3 data-i18n="t3Title">Гарантия 7 дней</h3>
-          <p data-i18n="t3Desc">Бесплатная коррекция при сколе или отслойке в первую неделю.</p>
-        </article>
-      </div>
-    </section>
+      <section id="addons" style="padding-top: 0;">
+        <div class="container">
+          <h2 id="addonsTitle">Дополнительные услуги</h2>
+          <div class="grid" id="addonsGrid"></div>
+        </div>
+      </section>
+    </div>
 
-    <section id="faq">
-      <div class="sec-head">
-        <h2 data-i18n="faqTitle">Частые вопросы</h2>
-        <p data-i18n="faqSub">Отвечаем на то, что спрашивают перед визитом</p>
-      </div>
-
-      <div class="faq-list">
-        <details class="faq-item">
-          <summary data-i18n="q1">Сколько длится маникюр с покрытием?</summary>
-          <p data-i18n="a1">В среднем 1 час 30 минут — 2 часа в зависимости от снятия и укрепления.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="q2">Безопасны ли инструменты?</summary>
-          <p data-i18n="a2">Инструменты проходят ПСО и стерилизацию в сухожаре/автоклаве; пакет открывается при вас.</p>
-        </details>
-        <details class="faq-item">
-          <summary data-i18n="q3">Как перенести или отменить запись?</summary>
-          <p data-i18n="a3">Напишите администратору в WhatsApp минимум за 3 часа до визита.</p>
-        </details>
-      </div>
-    </section>
+    <div id="menuTab" class="hidden">
+      <section id="menuSection">
+        <div class="container">
+          <h2 id="menuTitle">Меню банного комплекса</h2>
+          <p class="sub" id="menuSub">Подача в зал и чайную зону: алкоголь, напитки, закуски и горячие блюда.</p>
+          <div id="menuContent"></div>
+        </div>
+      </section>
+    </div>
 
     <section id="booking">
-      <div class="sec-head">
-        <h2 data-i18n="bookTitle">Запишитесь на приём</h2>
-        <p data-i18n="bookSub">Выберите услугу, мастера и время — заявка уйдёт в WhatsApp</p>
-      </div>
+      <div class="container">
+        <div class="booking">
+          <h2 id="bookTitle">Онлайн-расчёт бронирования</h2>
+          <form id="calcForm">
+            <div class="form-row">
+              <select id="roomSelect"></select>
+              <select id="hoursSelect">
+                <option value="2">2h</option>
+                <option value="3" selected>3h</option>
+                <option value="4">4h</option>
+                <option value="6">6h</option>
+              </select>
+              <input id="guestName" type="text" required />
+            </div>
+            <button class="pill-btn" type="submit" id="calcBtn">Посчитать</button>
+            <div class="result" id="calcResult"></div>
+          </form>
 
-      <div class="booking-grid">
-        <div class="info-card">
-          <div class="contact-item">
-            <div class="contact-ico">📍</div>
-            <div><strong data-i18n="addrLbl">Адрес</strong><br><span style="color:var(--muted)" data-i18n="addrVal">г. Астана, ул. Достык, 18 (вымышленный)</span></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-ico">🕒</div>
-            <div><strong data-i18n="hoursLbl">График работы</strong><br><span style="color:var(--muted)" data-i18n="hoursVal">Ежедневно с 09:00 до 21:00</span></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-ico">📞</div>
-            <div><strong>Телефон (WhatsApp)</strong><br><a href="tel:+77005553535" data-track="phone" style="color:var(--navy);font-weight:700;text-decoration:none;">+7 (700) 555-35-35</a></div>
-          </div>
-          <div class="contact-item">
-            <div class="contact-ico">◎</div>
-            <div><strong>Instagram</strong><br><span style="color:var(--muted)">@silkandnail.demo</span></div>
-          </div>
-
-          <div class="socials">
-            <a class="soc-btn wa" data-track="whatsapp" href="https://wa.me/77005553535" target="_blank" rel="noopener">WhatsApp</a>
-            <a class="soc-btn tg" data-track="telegram" href="https://t.me/silkandnail_demo" target="_blank" rel="noopener">Telegram</a>
-            <a class="soc-btn ig" data-track="instagram" href="https://instagram.com/silkandnail.demo" target="_blank" rel="noopener">Instagram</a>
-          </div>
-
-          <div class="map-card">
-            <div class="map-pin">📍</div>
-            <div style="font-weight:800" data-i18n="mapAddr">ул. Достык, 18 • г. Астана (демо)</div>
-            <a href="https://2gis.kz/astana" target="_blank" rel="noopener" class="btn-main" style="margin-top:14px;width:auto;padding:12px 22px;" data-i18n="gisBtn">➤ Проложить маршрут в 2ГИС</a>
+          <div class="contacts-row">
+            <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+            <a class="icon-btn" href="https://wa.me/77172000000" target="_blank" rel="noopener">WhatsApp</a>
+            <a class="icon-btn" href="https://t.me/altaybuu_bot" target="_blank" rel="noopener">Telegram</a>
           </div>
         </div>
-
-        <form class="info-card" id="bookingForm">
-          <div class="form-grid">
-            <div class="full">
-              <label for="master" data-i18n="lblMaster">Мастер</label>
-              <select id="master">
-                <option value="Айдана Сәбитқызы">Айдана Сәбитқызы</option>
-                <option value="Марина Соколова">Марина Соколова</option>
-                <option value="Камила Төлегенова">Камила Төлегенова</option>
-              </select>
-            </div>
-            <div class="full">
-              <label for="service" data-i18n="lblService">Услуга</label>
-              <select id="service">
-                <option value="Маникюр + гель-лак">Маникюр + гель-лак — 9 500 ₸</option>
-                <option value="Смарт-педикюр + покрытие">Смарт-педикюр + покрытие — 13 000 ₸</option>
-                <option value="Наращивание ногтей">Наращивание ногтей — 14 500 ₸</option>
-                <option value="Комплекс в 4 руки">Комплекс в 4 руки — 21 000 ₸</option>
-              </select>
-            </div>
-            <div>
-              <label for="name" data-i18n="lblName">Ваше имя</label>
-              <input type="text" id="name" placeholder="Алина" required>
-            </div>
-            <div>
-              <label for="phone" data-i18n="lblPhone">Номер телефона</label>
-              <input type="tel" id="phone" placeholder="+7 (700) 000-00-00" required>
-            </div>
-            <div>
-              <label for="date" data-i18n="lblDate">Дата</label>
-              <input type="date" id="date" required>
-            </div>
-            <div>
-              <label for="slot" data-i18n="lblSlot">Время</label>
-              <select id="slot">
-                <option value="10:00">10:00</option>
-                <option value="12:30">12:30</option>
-                <option value="15:30">15:30</option>
-                <option value="18:00">18:00</option>
-              </select>
-            </div>
-          </div>
-          <button type="submit" class="btn-main" data-i18n="submitBtn">Записаться через WhatsApp</button>
-        </form>
-      </div>
-    </section>
-
-    <section id="analytics">
-      <div class="sec-head">
-        <h2 data-i18n="statTitle">Аналитика (демо-счётчик)</h2>
-        <p data-i18n="statSub">Локально считает клики по WhatsApp, звонкам и заявкам (localStorage)</p>
-      </div>
-      <div class="stats-grid">
-        <div class="stat-card"><div class="stat-num" id="sWa">0</div><div class="stat-lbl" data-i18n="sWaLbl">Переходов в WhatsApp</div></div>
-        <div class="stat-card"><div class="stat-num" id="sPhone">0</div><div class="stat-lbl" data-i18n="sPhoneLbl">Нажатий на телефон</div></div>
-        <div class="stat-card"><div class="stat-num" id="sLeads">0</div><div class="stat-lbl" data-i18n="sLeadsLbl">Заявок отправлено</div></div>
       </div>
     </section>
   </main>
 
-  <footer class="container">
-    <div>© 2026 SILK &amp; NAIL STUDIO • Демо-шаблон</div>
-    <div data-i18n="footNote">Вымышленные данные и заглушки для показа клиентам</div>
+  <footer>
+    <div class="container foot-inner">
+      <span>ALTAY BUU • Demo Template #2</span>
+      <div class="contacts-row" style="margin-top:0;">
+        <a class="icon-btn" href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
+        <a class="icon-btn" href="https://wa.me/77172000000" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="icon-btn" href="https://t.me/altaybuu_bot" target="_blank" rel="noopener">Telegram</a>
+      </div>
+    </div>
   </footer>
 
   <script>
+    // Генератор локальных SVG-иллюстраций (без внешних ссылок и авторских проблем)
+    function makeArt(label, accent, glyph) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="340" viewBox="0 0 600 340">
+          <defs>
+            <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1b2530"/>
+              <stop offset="100%" stop-color="#2c3947"/>
+            </linearGradient>
+          </defs>
+          <rect width="600" height="340" fill="url(#g)"/>
+          <circle cx="490" cy="80" r="110" fill="${accent}" opacity="0.16"/>
+          <path d="M120 265 V150 A85 85 0 0 1 290 150 V265" fill="none" stroke="${accent}" stroke-width="5" opacity="0.45"/>
+          <text x="38" y="64" fill="#f3f6f9" font-family="system-ui,sans-serif" font-size="38" font-weight="800">${glyph}</text>
+          <text x="38" y="302" fill="#f3f6f9" font-family="system-ui,sans-serif" font-size="24" font-weight="700" opacity="0.92">${label}</text>
+        </svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg.trim());
+    }
+
+    const ART = {
+      cedar: makeArt('Cedar Cabin', '#d99b52', 'SAUNA S'),
+      pool: makeArt('Thermal Suite', '#7eb6c9', 'SAUNA M'),
+      vip: makeArt('VIP Residence', '#e5b567', 'VIP SPA'),
+      whisk: makeArt('Oak Whisk', '#8cb369', 'LEAF'),
+      robe: makeArt('Brand Robe & Slippers', '#d99b52', 'SPA SET'),
+      contrast: makeArt('Contrast Ritual', '#98c1d9', 'STEAM'),
+      alc1: makeArt('Craft Lager', '#e0a958', 'BEER'),
+      alc2: makeArt('Reserve Vodka', '#cbd5e1', 'SPIRIT'),
+      alc3: makeArt('Red Wine', '#a44a56', 'WINE'),
+      drk1: makeArt('Sea Buckthorn Tea', '#f4a261', 'TEA'),
+      drk2: makeArt('Berry Mors', '#c94a6a', 'MORS'),
+      drk3: makeArt('Mineral Water', '#72efdd', 'WATER'),
+      snk1: makeArt('Cheese Plate', '#e9c46a', 'SNACK'),
+      snk2: makeArt('Smoked Jerky', '#bc6c25', 'MEAT'),
+      snk3: makeArt('Garlic Croutons', '#dda15e', 'CRISP'),
+      main1: makeArt('Steak Ribeye', '#c8553d', 'GRILL'),
+      main2: makeArt('Lagman Bowl', '#e76f51', 'HOT'),
+      main3: makeArt('Baked Trout', '#52b788', 'FISH')
+    };
+
     const PRICES = {
       ru: {
-        manicure: [
-          ["Снятие старого покрытия", "2 000 ₸"],
-          ["Гигиенический маникюр (без покрытия)", "6 000 ₸"],
-          ["Маникюр + однотонный гель-лак", "9 500 ₸"],
-          ["Укрепление гелем / выравнивание", "2 500 ₸"],
-          ["Френч / лёгкий дизайн", "2 000 ₸"]
+        navBook: 'Бронь',
+        heroTag: 'Астана • Круглосуточно',
+        heroTitle: 'Пар, тишина и восстановление',
+        heroLead: 'Приватные банные залы, ритуалы парения и кухня прямо в зал.',
+        heroCta: 'Рассчитать бронь',
+        heroMenu: 'Меню кухни',
+        tabRooms: 'Залы и услуги',
+        tabMenu: 'Меню',
+        roomsTitle: 'Залы и тарифы',
+        roomsSub: 'Почасовая аренда закрытого зала для компании.',
+        addonsTitle: 'Дополнительные услуги',
+        menuTitle: 'Меню банного комплекса',
+        menuSub: 'Случайные демо-позиции для примера: алкоголь, напитки, закуски и основные блюда.',
+        bookTitle: 'Онлайн-расчёт бронирования',
+        namePlaceholder: 'Ваше имя',
+        calcBtn: 'Посчитать',
+        unitHour: '₸ / час',
+        rooms: [
+          { id: 'cedar', title: 'Кедровый зал (компакт)', rate: 18000, img: ART.cedar, desc: 'Самый доступный зал до 4–6 гостей, сухая сауна до 95°C.' },
+          { id: 'pool', title: 'Термальный люкс', rate: 28000, img: ART.pool, desc: 'До 10 гостей, парная и тёплый бассейн с подсветкой.' },
+          { id: 'vip', title: 'VIP-резиденция', rate: 42000, img: ART.vip, desc: 'До 16 гостей, хамам, сауна, купель и закрытый двор.' }
         ],
-        pedicure: [
-          ["Эстетический педикюр (пальчики)", "9 000 ₸"],
-          ["Смарт-педикюр (стопы + покрытие)", "13 000 ₸"],
-          ["Обработка стоп без покрытия", "8 500 ₸"]
+        addons: [
+          { title: 'Дубовый веник', price: '3 500 ₸', img: ART.whisk, desc: 'Запарка с ароматом трав для глубокого прогрева.' },
+          { title: 'Халат и тапочки ALTAY', price: '2 500 ₸', img: ART.robe, desc: 'Фирменный махровый халат и закрытые тапочки.' },
+          { title: 'Контрастный ритуал', price: '9 500 ₸', img: ART.contrast, desc: 'Чередование жара, веника и прохладного обливания.' }
         ],
-        care: [
-          ["Наращивание ногтей (верхние формы)", "14 500 ₸"],
-          ["Коррекция наращивания", "11 500 ₸"],
-          ["Парафинотерапия рук", "3 500 ₸"]
+        menuGroups: [
+          {
+            title: 'Алкоголь',
+            items: [
+              { title: 'Светлое разливное 0.5', price: '2 400 ₸', img: ART.alc1, desc: 'Холодная подача в кружке.' },
+              { title: 'Водка премиум 0.5', price: '11 500 ₸', img: ART.alc2, desc: 'Классическая сервировка.' },
+              { title: 'Красное сухое (бокал)', price: '3 900 ₸', img: ART.alc3, desc: 'Выдержанный купаж.' }
+            ]
+          },
+          {
+            title: 'Напитки',
+            items: [
+              { title: 'Облепиховый чайник', price: '2 200 ₸', img: ART.drk1, desc: 'С мёдом и имбирём.' },
+              { title: 'Ягодный морс 1 л', price: '1 800 ₸', img: ART.drk2, desc: 'Клюква и смородина.' },
+              { title: 'Минеральная вода', price: '900 ₸', img: ART.drk3, desc: 'С газом или без.' }
+            ]
+          },
+          {
+            title: 'Закуски',
+            items: [
+              { title: 'Сырная тарелка', price: '5 400 ₸', img: ART.snk1, desc: 'Орехи, мёд, виноград.' },
+              { title: 'Мясные чипсы', price: '3 600 ₸', img: ART.snk2, desc: 'Пряное копчение.' },
+              { title: 'Гренки чесночные', price: '1 900 ₸', img: ART.snk3, desc: 'С сырным соусом.' }
+            ]
+          },
+          {
+            title: 'Основные блюда',
+            items: [
+              { title: 'Стейк рибай', price: '12 900 ₸', img: ART.main1, desc: 'С розмарином и печёным картофелем.' },
+              { title: 'Лагман домашний', price: '4 300 ₸', img: ART.main2, desc: 'Наваристый бульон и говядина.' },
+              { title: 'Форель на гриле', price: '8 400 ₸', img: ART.main3, desc: 'С лимоном и зеленью.' }
+            ]
+          }
         ],
-        combo: [
-          ["Маникюр + педикюр (в 4 руки)", "21 000 ₸"],
-          ["Первый визит (−15% на базу)", "от 8 000 ₸"]
-        ]
+        result: (name, room, hours, total) => `${name}: «${room}», ${hours} ч → ${total} ₸`
       },
       kk: {
-        manicure: [
-          ["Ескі жабынды алу", "2 000 ₸"],
-          ["Гигиеналық маникюр", "6 000 ₸"],
-          ["Маникюр + гель-лак", "9 500 ₸"],
-          ["Гельмен нығайту", "2 500 ₸"],
-          ["Френч / жеңіл дизайн", "2 000 ₸"]
+        navBook: 'Брондау',
+        heroTag: 'Астана • Тәулік бойы',
+        heroTitle: 'Бу, тыныштық және қалпына келу',
+        heroLead: 'Жеке монша залдары, бу рәсімдері және асхана.',
+        heroCta: 'Есептеу',
+        heroMenu: 'Мәзір',
+        tabRooms: 'Залдар мен қызметтер',
+        tabMenu: 'Мәзір',
+        roomsTitle: 'Залдар мен тарифтер',
+        roomsSub: 'Компанияға арналған сағаттық жалдау.',
+        addonsTitle: 'Қосымша қызметтер',
+        menuTitle: 'Монша кешенінің мәзірі',
+        menuSub: 'Алкоголь, сусындар, жеңіл тағамдар және ыстық тағамдар.',
+        bookTitle: 'Брондауды онлайн есептеу',
+        namePlaceholder: 'Атыңыз',
+        calcBtn: 'Есептеу',
+        unitHour: '₸ / сағ',
+        rooms: [
+          { id: 'cedar', title: 'Кедр залы (шағын)', rate: 18000, img: ART.cedar, desc: '4–6 қонаққа дейін, қолжетімді баға, 95°C.' },
+          { id: 'pool', title: 'Термалды люкс', rate: 28000, img: ART.pool, desc: '10 қонаққа дейін, бу және жылы бассейн.' },
+          { id: 'vip', title: 'VIP-резиденция', rate: 42000, img: ART.vip, desc: '16 қонаққа дейін, хаммам, сауна және аула.' }
         ],
-        pedicure: [
-          ["Эстетикалық педикюр", "9 000 ₸"],
-          ["Смарт-педикюр + жабын", "13 000 ₸"],
-          ["Табанды жабынсыз өңдеу", "8 500 ₸"]
+        addons: [
+          { title: 'Емен сыпыртқысы', price: '3 500 ₸', img: ART.whisk, desc: 'Шөп иісімен буландырылған.' },
+          { title: 'ALTAY халат пен тәпішке', price: '2 500 ₸', img: ART.robe, desc: 'Фирмалық жұмсақ жиынтық.' },
+          { title: 'Контраст рәсімі', price: '9 500 ₸', img: ART.contrast, desc: 'Ыстық бу мен салқын шайыну.' }
         ],
-        care: [
-          ["Тырнақ өсіру", "14 500 ₸"],
-          ["Түзету", "11 500 ₸"],
-          ["Қолға парафинотерапия", "3 500 ₸"]
+        menuGroups: [
+          {
+            title: 'Алкоголь',
+            items: [
+              { title: 'Ашық құйма сыра 0.5', price: '2 400 ₸', img: ART.alc1, desc: 'Салқындатылған берілім.' },
+              { title: 'Премиум арақ 0.5', price: '11 500 ₸', img: ART.alc2, desc: 'Классикалық берілім.' },
+              { title: 'Қызыл құрғақ шарап', price: '3 900 ₸', img: ART.alc3, desc: 'Бір бокал.' }
+            ]
+          },
+          {
+            title: 'Сусындар',
+            items: [
+              { title: 'Шырғанақ шәйнегі', price: '2 200 ₸', img: ART.drk1, desc: 'Бал және зімбірмен.' },
+              { title: 'Жидек морсы 1 л', price: '1 800 ₸', img: ART.drk2, desc: 'Мүкжидек пен қарақат.' },
+              { title: 'Минералды су', price: '900 ₸', img: ART.drk3, desc: 'Газды немесе газсыз.' }
+            ]
+          },
+          {
+            title: 'Жеңіл тағамдар',
+            items: [
+              { title: 'Ірімшік табағы', price: '5 400 ₸', img: ART.snk1, desc: 'Жаңғақ, бал, жүзім.' },
+              { title: 'Ет чипстері', price: '3 600 ₸', img: ART.snk2, desc: 'Ысталған.' },
+              { title: 'Сарымсақ гренкилері', price: '1 900 ₸', img: ART.snk3, desc: 'Ірімшік соусымен.' }
+            ]
+          },
+          {
+            title: 'Негізгі тағамдар',
+            items: [
+              { title: 'Рибай стейк', price: '12 900 ₸', img: ART.main1, desc: 'Розмарин мен картоп.' },
+              { title: 'Үй лағманы', price: '4 300 ₸', img: ART.main2, desc: 'Қою сорпа және сиыр еті.' },
+              { title: 'Грильдегі бахтах', price: '8 400 ₸', img: ART.main3, desc: 'Лимон және көк шөп.' }
+            ]
+          }
         ],
-        combo: [
-          ["Маникюр + педикюр (4 қолмен)", "21 000 ₸"],
-          ["Алғашқы келу (−15%)", "8 000 ₸-ден"]
-        ]
+        result: (name, room, hours, total) => `${name}: «${room}», ${hours} сағ → ${total} ₸`
       },
       en: {
-        manicure: [
-          ["Gel removal", "2 000 ₸"],
-          ["Clean manicure (no polish)", "6 000 ₸"],
-          ["Manicure + gel polish", "9 500 ₸"],
-          ["Builder gel overlay", "2 500 ₸"],
-          ["French / minimalist art", "2 000 ₸"]
+        navBook: 'Book',
+        heroTag: 'Astana • 24/7',
+        heroTitle: 'Steam, stillness, recovery',
+        heroLead: 'Private sauna suites, whisk rituals, and in-room dining.',
+        heroCta: 'Estimate booking',
+        heroMenu: 'Open menu',
+        tabRooms: 'Rooms & services',
+        tabMenu: 'Menu',
+        roomsTitle: 'Rooms & rates',
+        roomsSub: 'Hourly private booking for your group.',
+        addonsTitle: 'Add-ons',
+        menuTitle: 'Bathhouse Menu',
+        menuSub: 'Demo items: alcohol, drinks, snacks, and main courses.',
+        bookTitle: 'Instant booking estimate',
+        namePlaceholder: 'Your name',
+        calcBtn: 'Calculate',
+        unitHour: '₸ / hr',
+        rooms: [
+          { id: 'cedar', title: 'Cedar Cabin (compact)', rate: 18000, img: ART.cedar, desc: 'Entry room for 4–6 guests, dry heat up to 95°C.' },
+          { id: 'pool', title: 'Thermal Suite', rate: 28000, img: ART.pool, desc: 'Up to 10 guests, steam room & heated pool.' },
+          { id: 'vip', title: 'VIP Residence', rate: 42000, img: ART.vip, desc: 'Up to 16 guests, hammam, sauna & private yard.' }
         ],
-        pedicure: [
-          ["Aesthetic pedicure", "9 000 ₸"],
-          ["Smart pedicure + polish", "13 000 ₸"],
-          ["Foot care only", "8 500 ₸"]
+        addons: [
+          { title: 'Oak whisk', price: '3 500 ₸', img: ART.whisk, desc: 'Steamed herbal bundle for deep heat.' },
+          { title: 'ALTAY robe & slippers', price: '2 500 ₸', img: ART.robe, desc: 'Branded terry robe and closed slippers.' },
+          { title: 'Contrast ritual', price: '9 500 ₸', img: ART.contrast, desc: 'Heat, whisking, and cool plunge cycles.' }
         ],
-        care: [
-          ["Nail extensions", "14 500 ₸"],
-          ["Extension infill", "11 500 ₸"],
-          ["Paraffin hand spa", "3 500 ₸"]
+        menuGroups: [
+          {
+            title: 'Alcohol',
+            items: [
+              { title: 'Draft Lager 0.5', price: '2 400 ₸', img: ART.alc1, desc: 'Chilled mug pour.' },
+              { title: 'Reserve Vodka 0.5', price: '11 500 ₸', img: ART.alc2, desc: 'Classic bottle serve.' },
+              { title: 'Dry Red Wine', price: '3 900 ₸', img: ART.alc3, desc: 'Glass pour.' }
+            ]
+          },
+          {
+            title: 'Drinks',
+            items: [
+              { title: 'Sea Buckthorn Tea', price: '2 200 ₸', img: ART.drk1, desc: 'Honey & ginger pot.' },
+              { title: 'Berry Mors 1L', price: '1 800 ₸', img: ART.drk2, desc: 'Cranberry & currant.' },
+              { title: 'Mineral Water', price: '900 ₸', img: ART.drk3, desc: 'Still or sparkling.' }
+            ]
+          },
+          {
+            title: 'Snacks',
+            items: [
+              { title: 'Cheese Board', price: '5 400 ₸', img: ART.snk1, desc: 'Nuts, honey, grapes.' },
+              { title: 'Smoked Jerky', price: '3 600 ₸', img: ART.snk2, desc: 'Spiced cured cuts.' },
+              { title: 'Garlic Croutons', price: '1 900 ₸', img: ART.snk3, desc: 'With cheese dip.' }
+            ]
+          },
+          {
+            title: 'Mains',
+            items: [
+              { title: 'Ribeye Steak', price: '12 900 ₸', img: ART.main1, desc: 'Rosemary & roasted potatoes.' },
+              { title: 'Homemade Lagman', price: '4 300 ₸', img: ART.main2, desc: 'Rich broth & beef.' },
+              { title: 'Grilled Trout', price: '8 400 ₸', img: ART.main3, desc: 'Lemon & herbs.' }
+            ]
+          }
         ],
-        combo: [
-          ["4-hand mani + pedi", "21 000 ₸"],
-          ["First visit (−15% demo)", "from 8 000 ₸"]
-        ]
+        result: (name, room, hours, total) => `${name}: "${room}", ${hours}h → ${total} ₸`
       }
     };
 
-    const I18N = {
-      ru: {
-        brandSub: "Маникюр и педикюр", navBook: "Запись на\nприём",
-        promo: "✦ АКЦИЯ: −15% на первый визит (маникюр + покрытие)",
-        heroTitle: "Аккуратный маникюр и педикюр в Астане",
-        heroDesc: "Демо-шаблон студии для презентации клиентам: прайс по вкладкам, мастера, отзывы, 2ГИС и запись в WhatsApp.",
-        btnPrices: "Узнать стоимость", btnWa: "💬 Консультация в WhatsApp",
-        imgSlot: "Здесь будет ваша картинка", imgHeroHint: "Интерьер студии или фото покрытия (демо)",
-        priceTitle: "Прайс-лист на услуги", priceDesc: "Актуальные цены на услуги студии в тенге (демо-данные)",
-        tabMani: "💅 Маникюр", tabPedi: "🦶 Педикюр", tabCare: "✨ Уход и наращивание", tabCombo: "🤍 Комплексы",
-        priceNote: "Точная стоимость зависит от длины и дизайна — уточняется перед началом.",
-        mastersTitle: "Наши мастера", mastersDesc: "Вымышленные профили с заглушками под фото для быстрой замены под клиента",
-        m1Role: "ТОП-МАСТЕР МАНИКЮРА", m1Name: "Айдана Сәбитқызы", m1Desc: "Стаж 6 лет. Комбинированный маникюр и чистый френч.",
-        m2Role: "СПЕЦИАЛИСТ ПЕДИКЮРА", m2Name: "Марина Соколова", m2Desc: "Стаж 8 лет. Смарт-педикюр и восстановление стоп.",
-        m3Role: "МАСТЕР НАРАЩИВАНИЯ", m3Name: "Камила Төлегенова", m3Desc: "Стаж 5 лет. Моделирование и минимализм.",
-        revTitle: "Отзывы наших гостей", revSub: "Вымышленные отзывы для демонстрации структуры",
-        rev1: "Делала маникюр у Айданы — форма идеальная, покрытие держится больше трёх недель.",
-        rev2: "Очень уютная студия, крафт-пакет вскрыли при мне. Записалась в WhatsApp за минуту.",
-        rev3: "Смарт-педикюр у Марины — стопы мягкие, всё аккуратно и без спешки.",
-        t1Title: "Стерильность (демо)", t1Desc: "3 этапа обработки, автоклав класса B, одноразовые расходники.",
-        t2Title: "Реестр / отметка (демо)", t2Desc: "Вымышленная пометка № KZ-DEMO-000 (без юридических прав).",
-        t3Title: "Гарантия 7 дней", t3Desc: "Бесплатная коррекция при сколе или отслойке в первую неделю.",
-        faqTitle: "Частые вопросы", faqSub: "Отвечаем на то, что спрашивают перед визитом",
-        q1: "Сколько длится маникюр с покрытием?", a1: "В среднем 1 час 30 минут — 2 часа.",
-        q2: "Безопасны ли инструменты?", a2: "Пакет открывается при вас после стерилизации.",
-        q3: "Как перенести запись?", a3: "Напишите в WhatsApp минимум за 3 часа до визита.",
-        bookTitle: "Запишитесь на приём", bookSub: "Выберите услугу, мастера и время — заявка уйдёт в WhatsApp",
-        addrLbl: "Адрес", addrVal: "г. Астана, ул. Достык, 18 (вымышленный)",
-        hoursLbl: "График работы", hoursVal: "Ежедневно с 09:00 до 21:00",
-        mapAddr: "ул. Достык, 18 • г. Астана (демо)", gisBtn: "➤ Проложить маршрут в 2ГИС",
-        lblMaster: "Мастер", lblService: "Услуга", lblName: "Ваше имя", lblPhone: "Номер телефона", lblDate: "Дата", lblSlot: "Время",
-        submitBtn: "Записаться через WhatsApp",
-        statTitle: "Аналитика (демо-счётчик)", statSub: "Локально считает клики по WhatsApp, звонкам и заявкам",
-        sWaLbl: "Переходов в WhatsApp", sPhoneLbl: "Нажатий на телефон", sLeadsLbl: "Заявок отправлено",
-        footNote: "Вымышленные данные и заглушки для показа клиентам"
-      },
-      kk: {
-        brandSub: "Маникюр және педикюр", navBook: "Қабылдауға\nжазылу",
-        promo: "✦ АКЦИЯ: алғашқы келуге −15% (маникюр + жабын)",
-        heroTitle: "Астанадағы ұқыпты маникюр және педикюр",
-        heroDesc: "Клиентке көрсетуге арналған демо-үлгі: қойындылы бағалар, шеберлер, пікірлер, 2ГИС және WhatsApp.",
-        btnPrices: "Бағасын білу", btnWa: "💬 WhatsApp-та кеңес алу",
-        imgSlot: "Мұнда сіздің суретіңіз болады", imgHeroHint: "Студия фотосы немесе үлгі (демо)",
-        priceTitle: "Қызметтер бағасы", priceDesc: "Теңгемен көрсетілген демо-прайс",
-        tabMani: "💅 Маникюр", tabPedi: "🦶 Педикюр", tabCare: "✨ Күтім және өсіру", tabCombo: "🤍 Кешендер",
-        priceNote: "Нақты баға ұзындық пен дизайнға байланысты.",
-        mastersTitle: "Біздің шеберлер", mastersDesc: "Сурет орны бар ойдан шығарылған профильдер",
-        m1Role: "ТОП-ШЕБЕР", m1Name: "Айдана Сәбитқызы", m1Desc: "6 жыл тәжірибе. Таза маникюр және френч.",
-        m2Role: "ПЕДИКЮР ШЕБЕРІ", m2Name: "Марина Соколова", m2Desc: "8 жыл тәжірибе. Смарт-педикюр.",
-        m3Role: "ӨСІРУ ШЕБЕРІ", m3Name: "Камила Төлегенова", m3Desc: "5 жыл тәжірибе. Минимализм.",
-        revTitle: "Қонақтар пікірі", revSub: "Құрылымды көрсетуге арналған демо-пікірлер",
-        rev1: "Айданаға жасалған маникюр 3 аптадан астам мінсіз тұрды.",
-        rev2: "Студия өте жайлы, пакет көзімше ашылды. WhatsApp-пен тез жазылдым.",
-        rev3: "Маринаның смарт-педикюрі өте ұқыпты әрі жайлы.",
-        t1Title: "Залалсыздандыру (демо)", t1Desc: "3 кезеңді өңдеу және автоклав бақылауы.",
-        t2Title: "Тіркеу белгісі (демо)", t2Desc: "№ KZ-DEMO-000 (заңды күші жоқ).",
-        t3Title: "7 күн кепілдік", t3Desc: "Алғашқы аптада тегін түзету.",
-        faqTitle: "Жиі қойылатын сұрақтар", faqSub: "Келу алдындағы негізгі сұрақтар",
-        q1: "Маникюр қанша уақыт алады?", a1: "Орта есеппен 1.5–2 сағат.",
-        q2: "Құралдар қауіпсіз бе?", a2: "Пакет сіздің көзіңізше ашылады.",
-        q3: "Жазбаны қалай ауыстыруға болады?", a3: "Кемінде 3 сағат бұрын WhatsApp-қа жазыңыз.",
-        bookTitle: "Қабылдауға жазылыңыз", bookSub: "Қызметті, шеберді және уақытты таңдаңыз",
-        addrLbl: "Мекенжай", addrVal: "Астана қ., Достық көшесі, 18 (демо)",
-        hoursLbl: "Жұмыс кестесі", hoursVal: "Күн сайын 09:00–21:00",
-        mapAddr: "Достық к., 18 • Астана (демо)", gisBtn: "➤ 2ГИС-те бағыт салу",
-        lblMaster: "Шебер", lblService: "Қызмет", lblName: "Атыңыз", lblPhone: "Телефон", lblDate: "Күні", lblSlot: "Уақыты",
-        submitBtn: "WhatsApp арқылы жазылу",
-        statTitle: "Аналитика (демо)", statSub: "WhatsApp, қоңырау және өтінім басуларын санайды",
-        sWaLbl: "WhatsApp өтулері", sPhoneLbl: "Телефон басулары", sLeadsLbl: "Жіберілген өтінімдер",
-        footNote: "Клиентке көрсетуге арналған демо-деректер"
-      },
-      en: {
-        brandSub: "Manicure & Pedicure", navBook: "Book\nvisit",
-        promo: "✦ OFFER: −15% on first visit (mani + gel)",
-        heroTitle: "Clean manicure & pedicure in Astana",
-        heroDesc: "Client demo template: tabbed pricing, artists, reviews, 2GIS map, and WhatsApp booking.",
-        btnPrices: "View pricing", btnWa: "💬 WhatsApp consultation",
-        imgSlot: "Your image will be here", imgHeroHint: "Studio interior or nail photo (demo)",
-        priceTitle: "Service price list", priceDesc: "Sample prices in KZT (demo)",
-        tabMani: "💅 Manicure", tabPedi: "🦶 Pedicure", tabCare: "✨ Care & Extensions", tabCombo: "🤍 Bundles",
-        priceNote: "Final price depends on length and art.",
-        mastersTitle: "Our artists", mastersDesc: "Fictional profiles with image placeholders",
-        m1Role: "LEAD NAIL ARTIST", m1Name: "Aidana Sabitkyzy", m1Desc: "6 yrs exp. Clean manicure & French.",
-        m2Role: "PEDICURE SPECIALIST", m2Name: "Marina Sokolova", m2Desc: "8 yrs exp. Smart pedicure & foot care.",
-        m3Role: "EXTENSIONS ARTIST", m3Name: "Kamila Tolegenova", m3Desc: "5 yrs exp. Sculpting & minimalism.",
-        revTitle: "Guest reviews", revSub: "Fictional reviews for layout demo",
-        rev1: "Aidana's manicure lasted over 3 weeks with zero chips.",
-        rev2: "Cozy studio, sterile pouch opened in front of me. Booked via WhatsApp.",
-        rev3: "Marina's smart pedicure was gentle and thorough.",
-        t1Title: "Sterilization (demo)", t1Desc: "3-stage hygiene and autoclave workflow.",
-        t2Title: "Registry note (demo)", t2Desc: "Mock ID KZ-DEMO-000 (non-legal).",
-        t3Title: "7-day warranty", t3Desc: "Complimentary fix within the first week.",
-        faqTitle: "FAQ", faqSub: "Common questions before booking",
-        q1: "How long does gel manicure take?", a1: "Usually 90–120 minutes.",
-        q2: "Are tools sterilized?", a2: "Sealed pouches opened at your chair.",
-        q3: "How to reschedule?", a3: "Message on WhatsApp at least 3 hours ahead.",
-        bookTitle: "Book an appointment", bookSub: "Pick service, artist, and slot — opens WhatsApp",
-        addrLbl: "Address", addrVal: "Astana, Dostyk St 18 (fictional)",
-        hoursLbl: "Hours", hoursVal: "Daily 09:00–21:00",
-        mapAddr: "Dostyk St 18 • Astana (demo)", gisBtn: "➤ Open route in 2GIS",
-        lblMaster: "Artist", lblService: "Service", lblName: "Your name", lblPhone: "Phone", lblDate: "Date", lblSlot: "Time",
-        submitBtn: "Book via WhatsApp",
-        statTitle: "Analytics (demo)", statSub: "Local counter for WhatsApp, calls, and leads",
-        sWaLbl: "WhatsApp clicks", sPhoneLbl: "Phone clicks", sLeadsLbl: "Requests sent",
-        footNote: "Fictional data and placeholders for client pitches"
-      }
-    };
+    let currentLang = 'ru';
 
-    let lang = "ru";
-    let tab = "manicure";
-    const STATS_KEY = "silk_nail_demo_stats_v1";
-
-    function getStats() {
-      try { return Object.assign({ wa: 0, phone: 0, leads: 0 }, JSON.parse(localStorage.getItem(STATS_KEY) || "{}")); }
-      catch { return { wa: 0, phone: 0, leads: 0 }; }
-    }
-    function renderStats() {
-      const s = getStats();
-      document.getElementById("sWa").textContent = s.wa;
-      document.getElementById("sPhone").textContent = s.phone;
-      document.getElementById("sLeads").textContent = s.leads;
-    }
-    function track(type) {
-      const s = getStats();
-      s[type] = (s[type] || 0) + 1;
-      localStorage.setItem(STATS_KEY, JSON.stringify(s));
-      renderStats();
-    }
-    function renderPrices() {
-      const rows = (PRICES[lang] && PRICES[lang][tab]) || PRICES.ru.manicure;
-      document.getElementById("priceList").innerHTML = rows.map(([n, p]) =>
-        `<div class="price-row"><span class="price-name">${n}</span><span class="price-val">${p}</span></div>`
-      ).join("");
-    }
-    function applyLang(next) {
-      lang = next;
-      const dict = I18N[lang] || I18N.ru;
-      document.documentElement.lang = lang === "kk" ? "kk" : lang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const k = el.dataset.i18n;
-        if (dict[k]) el.innerHTML = dict[k].replace(/\n/g, "<br>");
-      });
-      document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
-      renderPrices();
+    function setTab(tabId) {
+      document.getElementById('roomsTab').classList.toggle('hidden', tabId !== 'roomsTab');
+      document.getElementById('menuTab').classList.toggle('hidden', tabId !== 'menuTab');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
     }
 
-    document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => applyLang(b.dataset.lang)));
-    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => {
-      tab = b.dataset.tab;
-      document.querySelectorAll(".tab-btn").forEach((x) => x.classList.toggle("active", x === b));
-      renderPrices();
-    }));
-    document.querySelectorAll("[data-track]").forEach((el) => el.addEventListener("click", () => track(el.dataset.track)));
-
-    document.getElementById("bookingForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      track("leads");
-      track("wa");
-      const m = document.getElementById("master").value;
-      const s = document.getElementById("service").value;
-      const n = document.getElementById("name").value.trim();
-      const ph = document.getElementById("phone").value.trim();
-      const d = document.getElementById("date").value;
-      const t = document.getElementById("slot").value;
-      const text = `SILK & NAIL STUDIO (demo)\nMaster: ${m}\nService: ${s}\nDate: ${d} ${t}\nName: ${n}\nPhone: ${ph}`;
-      window.open(`https://wa.me/77005553535?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => setTab(btn.dataset.tab));
     });
 
-    renderPrices();
-    renderStats();
+    heroMenu.addEventListener('click', () => setTab('menuTab'));
+
+    function renderLang(lang) {
+      currentLang = lang;
+      const d = PRICES[lang];
+      document.documentElement.lang = lang;
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      navBook.textContent = d.navBook;
+      heroTag.textContent = d.heroTag;
+      heroTitle.textContent = d.heroTitle;
+      heroLead.textContent = d.heroLead;
+      heroCta.textContent = d.heroCta;
+      heroMenu.textContent = d.heroMenu;
+      tabRoomsBtn.textContent = d.tabRooms;
+      tabMenuBtn.textContent = d.tabMenu;
+      roomsTitle.textContent = d.roomsTitle;
+      roomsSub.textContent = d.roomsSub;
+      addonsTitle.textContent = d.addonsTitle;
+      menuTitle.textContent = d.menuTitle;
+      menuSub.textContent = d.menuSub;
+      bookTitle.textContent = d.bookTitle;
+      guestName.placeholder = d.namePlaceholder;
+      calcBtn.textContent = d.calcBtn;
+
+      roomsGrid.innerHTML = d.rooms.map(r => `
+        <article class="card">
+          <img class="card-photo" src="${r.img}" alt="${r.title}" />
+          <div class="card-body">
+            <div class="card-top"><h3>${r.title}</h3><span class="price">${r.rate.toLocaleString('ru-RU')} ${d.unitHour}</span></div>
+            <p>${r.desc}</p>
+          </div>
+        </article>
+      `).join('');
+
+      addonsGrid.innerHTML = d.addons.map(a => `
+        <article class="card">
+          <img class="card-photo" src="${a.img}" alt="${a.title}" />
+          <div class="card-body">
+            <div class="card-top"><h3>${a.title}</h3><span class="price">${a.price}</span></div>
+            <p>${a.desc}</p>
+          </div>
+        </article>
+      `).join('');
+
+      menuContent.innerHTML = d.menuGroups.map(g => `
+        <div class="menu-group">
+          <h3 class="menu-group-title">${g.title}</h3>
+          <div class="grid">
+            ${g.items.map(it => `
+              <article class="card">
+                <img class="card-photo" src="${it.img}" alt="${it.title}" />
+                <div class="card-body">
+                  <div class="card-top"><h3>${it.title}</h3><span class="price">${it.price}</span></div>
+                  <p>${it.desc}</p>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const prevId = roomSelect.value;
+      roomSelect.innerHTML = d.rooms.map(r => `<option value="${r.id}">${r.title} (${r.rate.toLocaleString('ru-RU')} ₸)</option>`).join('');
+      if (d.rooms.some(r => r.id === prevId)) roomSelect.value = prevId;
+      calcResult.textContent = '';
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => renderLang(btn.dataset.lang));
+    });
+
+    calcForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const d = PRICES[currentLang];
+      const room = d.rooms.find(r => r.id === roomSelect.value) || d.rooms[0];
+      const hours = Number(hoursSelect.value);
+      const name = guestName.value.trim();
+      const total = (room.rate * hours).toLocaleString('ru-RU');
+      calcResult.textContent = d.result(name, room.title, hours, total);
+    });
+
+    // Динамическая сцена пара на canvas
+    const canvas = document.getElementById('steamCanvas');
+    const ctx = canvas.getContext('2d');
+    const puffs = Array.from({ length: 28 }, (_, i) => ({
+      x: Math.random(), y: Math.random(), r: 50 + (i % 5) * 28,
+      vy: 0.0004 + (i % 4) * 0.00018, vx: (Math.random() - 0.5) * 0.00025,
+      alpha: 0.04 + (i % 3) * 0.025
+    }));
+
+    function resizeCanvas() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      canvas.width = rect.width;
+      canvas.height = rect.height;
+    }
+    resizeCanvas();
+    window.addEventListener('resize', resizeCanvas);
+
+    function drawSteam() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const glow = ctx.createRadialGradient(
+        canvas.width * 0.78, canvas.height * 0.25, 20,
+        canvas.width * 0.78, canvas.height * 0.25, canvas.width * 0.45
+      );
+      glow.addColorStop(0, 'rgba(217, 155, 82, 0.24)');
+      glow.addColorStop(1, 'rgba(20, 28, 36, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      for (const p of puffs) {
+        p.y -= p.vy;
+        p.x += p.vx;
+        if (p.y < -0.2) { p.y = 1.15; p.x = Math.random(); }
+        const cx = p.x * canvas.width;
+        const cy = p.y * canvas.height;
+        const g = ctx.createRadialGradient(cx, cy, 4, cx, cy, p.r);
+        g.addColorStop(0, `rgba(243, 246, 249, ${p.alpha})`);
+        g.addColorStop(1, 'rgba(243, 246, 249, 0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.arc(cx, cy, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      requestAnimationFrame(drawSteam);
+    }
+
+    renderLang('ru');
+    drawSteam();
   </script>
 </body>
 </html>
